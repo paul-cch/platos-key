@@ -71,7 +71,8 @@ def shifted(model, tokenizer, layer, seqs, deltas):
 
     with block_hooks(model, [layer], edit):
         state = model.model(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state
-    return model.lm_head(state[range(len(seqs)), last]).float()
+    logits = model.lm_head(state[range(len(seqs)), last]).float()
+    return logits / getattr(model.config, "logits_scaling", 1.0)
 
 
 def word_ids(tokenizer, words):

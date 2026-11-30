@@ -13,9 +13,11 @@ from .model import batches, block_hooks, encode, greedy_hits, load
 @torch.inference_mode()
 def extract(name, batch_size):
     facts = json.loads(Path("cache/facts.json").read_text())
+    print(name, "loading", flush=True)
     tokenizer, model = load(name)
     encoded = [(fact["id"], encode(tokenizer, fact)) for fact in facts]
     encoded = [(fact_id, ex) for fact_id, ex in encoded if ex is not None]
+    print(name, "encoded", len(encoded), "of", len(facts), flush=True)
     layers = range(1, model.config.num_hidden_layers + 1)
     ids, positions, keys = [], [], []
     start = monotonic()
