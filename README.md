@@ -29,6 +29,8 @@ scripts/cpu.sh -m platos_key.replicate
 
 `scripts/cpu.sh` sets four threads and runs at a lower scheduling priority. Run the model commands in sequence. The extraction cache stores states and recall IDs. `results/replication.json` records aggregate scores, per-swap hits, validation scores, test intervals, and input hashes. To rerun a single artefact branch, pass `--branch filtered` or `--branch unfiltered`.
 
+After fetching the checkpoints and building the facts, `scripts/run-local.sh` runs the full local pipeline. Restart the same command after an interruption. It reuses saved extraction batches, validation scores, and completed phases.
+
 The exploratory native steering checks use the same local checkpoints. The classifier runs in a separate process after generation.
 
 ```bash

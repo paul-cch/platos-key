@@ -125,13 +125,32 @@ def experiment(facts, source, target, model, tokenizer, joint, clean, filtered, 
     depth = [0.05, 0.15, 0.25, 0.35, 0.45, 0.55]
     donors = sorted({max(1, round(source.layer_count * d)) for d in depth})
     targets = sorted({max(1, round(target.layer_count * d)) for d in depth})
-    grid = {}
+    settings = [
+        1, filtered, val_cap, train, [(i, j, ex.ids) for i, j, ex in validation],
+        [(p.stat().st_size, p.stat().st_mtime_ns) for p in (Path("cache/qwen15.npz"), Path("cache/granite2.npz"))],
+    ]
+    fingerprint = hashlib.sha256(json.dumps(settings).encode()).hexdigest()[:16]
+    progress = Path("cache", f"validation-{fingerprint}.json")
+    saved = json.loads(progress.read_text()) if progress.exists() else {"grid": [], "controls": {}}
+    grid = {(a, b): hits for a, b, hits in saved["grid"]}
+    controls = saved["controls"]
     start = monotonic()
 
+    def save_progress():
+        temporary = progress.with_suffix(".tmp")
+        temporary.write_text(json.dumps({
+            "grid": [[a, b, n] for (a, b), n in sorted(grid.items())],
+            "controls": controls,
+        }))
+        temporary.replace(progress)
+
     def compare(a, b):
+        if (a, b) in grid:
+            return
         map_ = fit(source.get(train, a), target.get(train, b))
         hits = score(model, tokenizer, validation, b, map_(source.get(val_donors, a)))
         grid[a, b] = int(hits.sum())
+        save_progress()
         print(f"{'clean' if filtered else 'raw'} validation {a:2}->{b:2}  {hits.sum()}/{len(hits)}  {monotonic() - start:.0f}s",
               flush=True)
 
@@ -150,14 +169,21 @@ def experiment(facts, source, target, model, tokenizer, joint, clean, filtered, 
     x, y = source.get(train, a), target.get(train, b)
     maps = {"rotation": fit(x, y)}
     control_draws = {}
-    for method, seed in [("random", 110), ("shuffle", 210)]:
-        candidates = [fit(x, y, **{method: np.random.default_rng(seed + offset)})
-                      for offset in range(8)]
-        counts = [int(score(model, tokenizer, validation, b, fn(source.get(val_donors, a))).sum())
-                  for fn in candidates]
+    val_states = source.get(val_donors, a)
+    for method, first_seed in [("random", 110), ("shuffle", 210)]:
+        seeds = list(range(first_seed, first_seed + 8))
+        counts = []
+        for seed in seeds:
+            key = f"{a},{b},{method},{seed}"
+            if key not in controls:
+                candidate = fit(x, y, **{method: np.random.default_rng(seed)})
+                controls[key] = int(score(model, tokenizer, validation, b, candidate(val_states)).sum())
+                save_progress()
+                print(f"{method} seed {seed}: {controls[key]}/{len(validation)}", flush=True)
+            counts.append(controls[key])
         winner = int(np.argmax(counts))
-        maps[method] = candidates[winner]
-        control_draws[method] = {"seeds": list(range(seed, seed + 8)), "hits": counts, "winner": winner}
+        maps[method] = fit(x, y, **{method: np.random.default_rng(seeds[winner])})
+        control_draws[method] = {"seeds": seeds, "hits": counts, "winner": winner}
 
     def report(swaps):
         first = [item[0] for item in swaps]
