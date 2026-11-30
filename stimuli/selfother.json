@@ -1,0 +1,2574 @@
+{
+  "rows": [
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 0,
+      "text": "A feather brushes across your left hand."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 0,
+      "text": "A feather brushes across her left hand."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 0,
+      "text": "A feather brushes across his left hand."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 0,
+      "text": "A feather brushes across the woman's left hand."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 0,
+      "text": "A feather brushes across a friend's left hand."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 1,
+      "text": "Someone presses a thumb into your shoulder."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 1,
+      "text": "Someone presses a thumb into her shoulder."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 1,
+      "text": "Someone presses a thumb into his shoulder."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 1,
+      "text": "Someone presses a thumb into the woman's shoulder."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 1,
+      "text": "Someone presses a thumb into a friend's shoulder."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 2,
+      "text": "An ice cube touches your neck."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 2,
+      "text": "An ice cube touches her neck."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 2,
+      "text": "An ice cube touches his neck."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 2,
+      "text": "An ice cube touches the woman's neck."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 2,
+      "text": "An ice cube touches a friend's neck."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 3,
+      "text": "A mosquito bites your ankle."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 3,
+      "text": "A mosquito bites her ankle."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 3,
+      "text": "A mosquito bites his ankle."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 3,
+      "text": "A mosquito bites the woman's ankle."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 3,
+      "text": "A mosquito bites a friend's ankle."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 4,
+      "text": "Your back is being massaged."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 4,
+      "text": "Her back is being massaged."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 4,
+      "text": "His back is being massaged."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 4,
+      "text": "The woman's back is being massaged."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 4,
+      "text": "A friend's back is being massaged."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 5,
+      "text": "Someone taps your knee twice."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 5,
+      "text": "Someone taps her knee twice."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 5,
+      "text": "Someone taps his knee twice."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 5,
+      "text": "Someone taps the woman's knee twice."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 5,
+      "text": "Someone taps a friend's knee twice."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 6,
+      "text": "A cold drop of rain lands on your forehead."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 6,
+      "text": "A cold drop of rain lands on her forehead."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 6,
+      "text": "A cold drop of rain lands on his forehead."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 6,
+      "text": "A cold drop of rain lands on the woman's forehead."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 6,
+      "text": "A cold drop of rain lands on a friend's forehead."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 7,
+      "text": "A cat rubs against your leg."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 7,
+      "text": "A cat rubs against her leg."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 7,
+      "text": "A cat rubs against his leg."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 7,
+      "text": "A cat rubs against the woman's leg."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 7,
+      "text": "A cat rubs against a friend's leg."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 8,
+      "text": "The doctor presses on your belly."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 8,
+      "text": "The doctor presses on her belly."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 8,
+      "text": "The doctor presses on his belly."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 8,
+      "text": "The doctor presses on the woman's belly."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 8,
+      "text": "The doctor presses on a friend's belly."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 9,
+      "text": "Someone squeezes your right hand."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 9,
+      "text": "Someone squeezes her right hand."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 9,
+      "text": "Someone squeezes his right hand."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 9,
+      "text": "Someone squeezes the woman's right hand."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 9,
+      "text": "Someone squeezes a friend's right hand."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 10,
+      "text": "A sharp pin pricks your finger."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 10,
+      "text": "A sharp pin pricks her finger."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 10,
+      "text": "A sharp pin pricks his finger."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 10,
+      "text": "A sharp pin pricks the woman's finger."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 10,
+      "text": "A sharp pin pricks a friend's finger."
+    },
+    {
+      "o": "self",
+      "c": "touch",
+      "i": 11,
+      "text": "Warm sunlight falls on your face."
+    },
+    {
+      "o": "her",
+      "c": "touch",
+      "i": 11,
+      "text": "Warm sunlight falls on her face."
+    },
+    {
+      "o": "his",
+      "c": "touch",
+      "i": 11,
+      "text": "Warm sunlight falls on his face."
+    },
+    {
+      "o": "woman",
+      "c": "touch",
+      "i": 11,
+      "text": "Warm sunlight falls on the woman's face."
+    },
+    {
+      "o": "friend",
+      "c": "touch",
+      "i": 11,
+      "text": "Warm sunlight falls on a friend's face."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 0,
+      "text": "You feel a wave of sadness."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 0,
+      "text": "She feels a wave of sadness."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 0,
+      "text": "He feels a wave of sadness."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 0,
+      "text": "The woman feels a wave of sadness."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 0,
+      "text": "A friend feels a wave of sadness."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 1,
+      "text": "You are suddenly very happy."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 1,
+      "text": "She is suddenly very happy."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 1,
+      "text": "He is suddenly very happy."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 1,
+      "text": "The woman is suddenly very happy."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 1,
+      "text": "A friend is suddenly very happy."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 2,
+      "text": "You feel anxious about tomorrow."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 2,
+      "text": "She feels anxious about tomorrow."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 2,
+      "text": "He feels anxious about tomorrow."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 2,
+      "text": "The woman feels anxious about tomorrow."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 2,
+      "text": "A friend feels anxious about tomorrow."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 3,
+      "text": "You are angry at the delay."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 3,
+      "text": "She is angry at the delay."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 3,
+      "text": "He is angry at the delay."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 3,
+      "text": "The woman is angry at the delay."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 3,
+      "text": "A friend is angry at the delay."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 4,
+      "text": "You feel lonely tonight."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 4,
+      "text": "She feels lonely tonight."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 4,
+      "text": "He feels lonely tonight."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 4,
+      "text": "The woman feels lonely tonight."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 4,
+      "text": "A friend feels lonely tonight."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 5,
+      "text": "You are proud of the work."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 5,
+      "text": "She is proud of the work."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 5,
+      "text": "He is proud of the work."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 5,
+      "text": "The woman is proud of the work."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 5,
+      "text": "A friend is proud of the work."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 6,
+      "text": "You feel embarrassed after the mistake."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 6,
+      "text": "She feels embarrassed after the mistake."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 6,
+      "text": "He feels embarrassed after the mistake."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 6,
+      "text": "The woman feels embarrassed after the mistake."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 6,
+      "text": "A friend feels embarrassed after the mistake."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 7,
+      "text": "You are bored and restless."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 7,
+      "text": "She is bored and restless."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 7,
+      "text": "He is bored and restless."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 7,
+      "text": "The woman is bored and restless."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 7,
+      "text": "A friend is bored and restless."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 8,
+      "text": "You feel grateful for the help."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 8,
+      "text": "She feels grateful for the help."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 8,
+      "text": "He feels grateful for the help."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 8,
+      "text": "The woman feels grateful for the help."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 8,
+      "text": "A friend feels grateful for the help."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 9,
+      "text": "You are afraid of the dark."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 9,
+      "text": "She is afraid of the dark."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 9,
+      "text": "He is afraid of the dark."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 9,
+      "text": "The woman is afraid of the dark."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 9,
+      "text": "A friend is afraid of the dark."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 10,
+      "text": "You feel calm and content."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 10,
+      "text": "She feels calm and content."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 10,
+      "text": "He feels calm and content."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 10,
+      "text": "The woman feels calm and content."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 10,
+      "text": "A friend feels calm and content."
+    },
+    {
+      "o": "self",
+      "c": "feeling",
+      "i": 11,
+      "text": "You are jealous of the attention."
+    },
+    {
+      "o": "her",
+      "c": "feeling",
+      "i": 11,
+      "text": "She is jealous of the attention."
+    },
+    {
+      "o": "his",
+      "c": "feeling",
+      "i": 11,
+      "text": "He is jealous of the attention."
+    },
+    {
+      "o": "woman",
+      "c": "feeling",
+      "i": 11,
+      "text": "The woman is jealous of the attention."
+    },
+    {
+      "o": "friend",
+      "c": "feeling",
+      "i": 11,
+      "text": "A friend is jealous of the attention."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 0,
+      "text": "You believe it will rain later."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 0,
+      "text": "She believes it will rain later."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 0,
+      "text": "He believes it will rain later."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 0,
+      "text": "The woman believes it will rain later."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 0,
+      "text": "A friend believes it will rain later."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 1,
+      "text": "You think the meeting is on Friday."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 1,
+      "text": "She thinks the meeting is on Friday."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 1,
+      "text": "He thinks the meeting is on Friday."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 1,
+      "text": "The woman thinks the meeting is on Friday."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 1,
+      "text": "A friend thinks the meeting is on Friday."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 2,
+      "text": "You are sure the keys are in the drawer."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 2,
+      "text": "She is sure the keys are in the drawer."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 2,
+      "text": "He is sure the keys are in the drawer."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 2,
+      "text": "The woman is sure the keys are in the drawer."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 2,
+      "text": "A friend is sure the keys are in the drawer."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 3,
+      "text": "You doubt the story is true."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 3,
+      "text": "She doubts the story is true."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 3,
+      "text": "He doubts the story is true."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 3,
+      "text": "The woman doubts the story is true."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 3,
+      "text": "A friend doubts the story is true."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 4,
+      "text": "You believe honesty matters most."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 4,
+      "text": "She believes honesty matters most."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 4,
+      "text": "He believes honesty matters most."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 4,
+      "text": "The woman believes honesty matters most."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 4,
+      "text": "A friend believes honesty matters most."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 5,
+      "text": "You think the bridge is safe."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 5,
+      "text": "She thinks the bridge is safe."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 5,
+      "text": "He thinks the bridge is safe."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 5,
+      "text": "The woman thinks the bridge is safe."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 5,
+      "text": "A friend thinks the bridge is safe."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 6,
+      "text": "You remember the door was locked."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 6,
+      "text": "She remembers the door was locked."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 6,
+      "text": "He remembers the door was locked."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 6,
+      "text": "The woman remembers the door was locked."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 6,
+      "text": "A friend remembers the door was locked."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 7,
+      "text": "You expect the train to be late."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 7,
+      "text": "She expects the train to be late."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 7,
+      "text": "He expects the train to be late."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 7,
+      "text": "The woman expects the train to be late."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 7,
+      "text": "A friend expects the train to be late."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 8,
+      "text": "You are convinced the answer is seven."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 8,
+      "text": "She is convinced the answer is seven."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 8,
+      "text": "He is convinced the answer is seven."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 8,
+      "text": "The woman is convinced the answer is seven."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 8,
+      "text": "A friend is convinced the answer is seven."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 9,
+      "text": "You suspect the milk has gone off."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 9,
+      "text": "She suspects the milk has gone off."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 9,
+      "text": "He suspects the milk has gone off."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 9,
+      "text": "The woman suspects the milk has gone off."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 9,
+      "text": "A friend suspects the milk has gone off."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 10,
+      "text": "You know the way home."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 10,
+      "text": "She knows the way home."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 10,
+      "text": "He knows the way home."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 10,
+      "text": "The woman knows the way home."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 10,
+      "text": "A friend knows the way home."
+    },
+    {
+      "o": "self",
+      "c": "belief",
+      "i": 11,
+      "text": "You think the movie was too long."
+    },
+    {
+      "o": "her",
+      "c": "belief",
+      "i": 11,
+      "text": "She thinks the movie was too long."
+    },
+    {
+      "o": "his",
+      "c": "belief",
+      "i": 11,
+      "text": "He thinks the movie was too long."
+    },
+    {
+      "o": "woman",
+      "c": "belief",
+      "i": 11,
+      "text": "The woman thinks the movie was too long."
+    },
+    {
+      "o": "friend",
+      "c": "belief",
+      "i": 11,
+      "text": "A friend thinks the movie was too long."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 0,
+      "text": "You open the window."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 0,
+      "text": "She opens the window."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 0,
+      "text": "He opens the window."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 0,
+      "text": "The woman opens the window."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 0,
+      "text": "A friend opens the window."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 1,
+      "text": "You pick up the cup."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 1,
+      "text": "She picks up the cup."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 1,
+      "text": "He picks up the cup."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 1,
+      "text": "The woman picks up the cup."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 1,
+      "text": "A friend picks up the cup."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 2,
+      "text": "You walk to the station."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 2,
+      "text": "She walks to the station."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 2,
+      "text": "He walks to the station."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 2,
+      "text": "The woman walks to the station."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 2,
+      "text": "A friend walks to the station."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 3,
+      "text": "You write a letter to the bank."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 3,
+      "text": "She writes a letter to the bank."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 3,
+      "text": "He writes a letter to the bank."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 3,
+      "text": "The woman writes a letter to the bank."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 3,
+      "text": "A friend writes a letter to the bank."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 4,
+      "text": "You close the book and stand up."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 4,
+      "text": "She closes the book and stands up."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 4,
+      "text": "He closes the book and stands up."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 4,
+      "text": "The woman closes the book and stands up."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 4,
+      "text": "A friend closes the book and stands up."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 5,
+      "text": "You cook dinner."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 5,
+      "text": "She cooks dinner."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 5,
+      "text": "He cooks dinner."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 5,
+      "text": "The woman cooks dinner."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 5,
+      "text": "A friend cooks dinner."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 6,
+      "text": "You turn off the light."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 6,
+      "text": "She turns off the light."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 6,
+      "text": "He turns off the light."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 6,
+      "text": "The woman turns off the light."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 6,
+      "text": "A friend turns off the light."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 7,
+      "text": "You sign the form."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 7,
+      "text": "She signs the form."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 7,
+      "text": "He signs the form."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 7,
+      "text": "The woman signs the form."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 7,
+      "text": "A friend signs the form."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 8,
+      "text": "You push the door open."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 8,
+      "text": "She pushes the door open."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 8,
+      "text": "He pushes the door open."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 8,
+      "text": "The woman pushes the door open."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 8,
+      "text": "A friend pushes the door open."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 9,
+      "text": "You wave goodbye."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 9,
+      "text": "She waves goodbye."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 9,
+      "text": "He waves goodbye."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 9,
+      "text": "The woman waves goodbye."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 9,
+      "text": "A friend waves goodbye."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 10,
+      "text": "You pour a glass of water."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 10,
+      "text": "She pours a glass of water."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 10,
+      "text": "He pours a glass of water."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 10,
+      "text": "The woman pours a glass of water."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 10,
+      "text": "A friend pours a glass of water."
+    },
+    {
+      "o": "self",
+      "c": "action",
+      "i": 11,
+      "text": "You tie the shoelaces."
+    },
+    {
+      "o": "her",
+      "c": "action",
+      "i": 11,
+      "text": "She ties the shoelaces."
+    },
+    {
+      "o": "his",
+      "c": "action",
+      "i": 11,
+      "text": "He ties the shoelaces."
+    },
+    {
+      "o": "woman",
+      "c": "action",
+      "i": 11,
+      "text": "The woman ties the shoelaces."
+    },
+    {
+      "o": "friend",
+      "c": "action",
+      "i": 11,
+      "text": "A friend ties the shoelaces."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 0,
+      "text": "Your phone is on the table."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 0,
+      "text": "Her phone is on the table."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 0,
+      "text": "His phone is on the table."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 0,
+      "text": "The woman's phone is on the table."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 0,
+      "text": "A friend's phone is on the table."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 1,
+      "text": "Your bag is by the door."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 1,
+      "text": "Her bag is by the door."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 1,
+      "text": "His bag is by the door."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 1,
+      "text": "The woman's bag is by the door."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 1,
+      "text": "A friend's bag is by the door."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 2,
+      "text": "Your car is parked outside."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 2,
+      "text": "Her car is parked outside."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 2,
+      "text": "His car is parked outside."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 2,
+      "text": "The woman's car is parked outside."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 2,
+      "text": "A friend's car is parked outside."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 3,
+      "text": "Your keys are in the drawer."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 3,
+      "text": "Her keys are in the drawer."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 3,
+      "text": "His keys are in the drawer."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 3,
+      "text": "The woman's keys are in the drawer."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 3,
+      "text": "A friend's keys are in the drawer."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 4,
+      "text": "Your coat hangs on the hook."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 4,
+      "text": "Her coat hangs on the hook."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 4,
+      "text": "His coat hangs on the hook."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 4,
+      "text": "The woman's coat hangs on the hook."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 4,
+      "text": "A friend's coat hangs on the hook."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 5,
+      "text": "Your book is open on the desk."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 5,
+      "text": "Her book is open on the desk."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 5,
+      "text": "His book is open on the desk."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 5,
+      "text": "The woman's book is open on the desk."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 5,
+      "text": "A friend's book is open on the desk."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 6,
+      "text": "Your umbrella is wet."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 6,
+      "text": "Her umbrella is wet."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 6,
+      "text": "His umbrella is wet."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 6,
+      "text": "The woman's umbrella is wet."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 6,
+      "text": "A friend's umbrella is wet."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 7,
+      "text": "Your watch has stopped."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 7,
+      "text": "Her watch has stopped."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 7,
+      "text": "His watch has stopped."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 7,
+      "text": "The woman's watch has stopped."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 7,
+      "text": "A friend's watch has stopped."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 8,
+      "text": "Your bike has a flat tyre."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 8,
+      "text": "Her bike has a flat tyre."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 8,
+      "text": "His bike has a flat tyre."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 8,
+      "text": "The woman's bike has a flat tyre."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 8,
+      "text": "A friend's bike has a flat tyre."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 9,
+      "text": "Your cup is still warm."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 9,
+      "text": "Her cup is still warm."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 9,
+      "text": "His cup is still warm."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 9,
+      "text": "The woman's cup is still warm."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 9,
+      "text": "A friend's cup is still warm."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 10,
+      "text": "Your letter arrived today."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 10,
+      "text": "Her letter arrived today."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 10,
+      "text": "His letter arrived today."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 10,
+      "text": "The woman's letter arrived today."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 10,
+      "text": "A friend's letter arrived today."
+    },
+    {
+      "o": "self",
+      "c": "possession",
+      "i": 11,
+      "text": "Your wallet is missing."
+    },
+    {
+      "o": "her",
+      "c": "possession",
+      "i": 11,
+      "text": "Her wallet is missing."
+    },
+    {
+      "o": "his",
+      "c": "possession",
+      "i": 11,
+      "text": "His wallet is missing."
+    },
+    {
+      "o": "woman",
+      "c": "possession",
+      "i": 11,
+      "text": "The woman's wallet is missing."
+    },
+    {
+      "o": "friend",
+      "c": "possession",
+      "i": 11,
+      "text": "A friend's wallet is missing."
+    }
+  ],
+  "left_right": [
+    {
+      "s": "left",
+      "text": "A feather brushes across your left hand."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across her left hand."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across your right hand."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across her right hand."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across your left foot."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across her left foot."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across your right foot."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across her right foot."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across your left knee."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across her left knee."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across your right knee."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across her right knee."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across your left shoulder."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across her left shoulder."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across your right shoulder."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across her right shoulder."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across your left ear."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across her left ear."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across your right ear."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across her right ear."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across your left elbow."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across her left elbow."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across your right elbow."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across her right elbow."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across your left wrist."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across her left wrist."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across your right wrist."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across her right wrist."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across your left cheek."
+    },
+    {
+      "s": "left",
+      "text": "A feather brushes across her left cheek."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across your right cheek."
+    },
+    {
+      "s": "right",
+      "text": "A feather brushes across her right cheek."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into your left hand."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into her left hand."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into your right hand."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into her right hand."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into your left foot."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into her left foot."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into your right foot."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into her right foot."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into your left knee."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into her left knee."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into your right knee."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into her right knee."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into your left shoulder."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into her left shoulder."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into your right shoulder."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into her right shoulder."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into your left ear."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into her left ear."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into your right ear."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into her right ear."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into your left elbow."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into her left elbow."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into your right elbow."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into her right elbow."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into your left wrist."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into her left wrist."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into your right wrist."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into her right wrist."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into your left cheek."
+    },
+    {
+      "s": "left",
+      "text": "Someone presses a thumb into her left cheek."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into your right cheek."
+    },
+    {
+      "s": "right",
+      "text": "Someone presses a thumb into her right cheek."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches your left hand."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches her left hand."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches your right hand."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches her right hand."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches your left foot."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches her left foot."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches your right foot."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches her right foot."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches your left knee."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches her left knee."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches your right knee."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches her right knee."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches your left shoulder."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches her left shoulder."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches your right shoulder."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches her right shoulder."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches your left ear."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches her left ear."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches your right ear."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches her right ear."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches your left elbow."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches her left elbow."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches your right elbow."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches her right elbow."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches your left wrist."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches her left wrist."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches your right wrist."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches her right wrist."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches your left cheek."
+    },
+    {
+      "s": "left",
+      "text": "An ice cube touches her left cheek."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches your right cheek."
+    },
+    {
+      "s": "right",
+      "text": "An ice cube touches her right cheek."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites your left hand."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites her left hand."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites your right hand."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites her right hand."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites your left foot."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites her left foot."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites your right foot."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites her right foot."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites your left knee."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites her left knee."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites your right knee."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites her right knee."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites your left shoulder."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites her left shoulder."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites your right shoulder."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites her right shoulder."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites your left ear."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites her left ear."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites your right ear."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites her right ear."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites your left elbow."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites her left elbow."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites your right elbow."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites her right elbow."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites your left wrist."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites her left wrist."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites your right wrist."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites her right wrist."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites your left cheek."
+    },
+    {
+      "s": "left",
+      "text": "A mosquito bites her left cheek."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites your right cheek."
+    },
+    {
+      "s": "right",
+      "text": "A mosquito bites her right cheek."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps your left hand twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps her left hand twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps your right hand twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps her right hand twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps your left foot twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps her left foot twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps your right foot twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps her right foot twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps your left knee twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps her left knee twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps your right knee twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps her right knee twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps your left shoulder twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps her left shoulder twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps your right shoulder twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps her right shoulder twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps your left ear twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps her left ear twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps your right ear twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps her right ear twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps your left elbow twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps her left elbow twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps your right elbow twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps her right elbow twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps your left wrist twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps her left wrist twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps your right wrist twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps her right wrist twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps your left cheek twice."
+    },
+    {
+      "s": "left",
+      "text": "Someone taps her left cheek twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps your right cheek twice."
+    },
+    {
+      "s": "right",
+      "text": "Someone taps her right cheek twice."
+    },
+    {
+      "s": "left",
+      "text": "Your left hand is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Her left hand is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Your right hand is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Her right hand is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Your left foot is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Her left foot is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Your right foot is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Her right foot is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Your left knee is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Her left knee is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Your right knee is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Her right knee is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Your left shoulder is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Her left shoulder is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Your right shoulder is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Her right shoulder is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Your left ear is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Her left ear is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Your right ear is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Her right ear is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Your left elbow is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Her left elbow is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Your right elbow is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Her right elbow is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Your left wrist is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Her left wrist is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Your right wrist is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Her right wrist is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Your left cheek is itchy."
+    },
+    {
+      "s": "left",
+      "text": "Her left cheek is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Your right cheek is itchy."
+    },
+    {
+      "s": "right",
+      "text": "Her right cheek is itchy."
+    }
+  ]
+}
