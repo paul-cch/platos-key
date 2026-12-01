@@ -4,6 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .facts import normalize
+
 
 def pct(value):
     return f"{100 * value:.1f}%"
@@ -12,6 +14,21 @@ def pct(value):
 def accuracy(result):
     interval = "–".join(pct(value) for value in result["ci95"])
     return f'{pct(result["accuracy"])} ({result["hits"]}/{result["n"]}, {interval})'
+
+
+def paired_swap_difference(clean, raw, facts):
+    assert clean["swaps"] == raw["swaps"]
+    delta = np.array(clean["raw_hits"]["rotation"]) - np.array(raw["raw_hits"]["rotation"])
+    clusters = {}
+    for row, (donor, _) in enumerate(clean["swaps"]):
+        fact = facts[donor]
+        cluster = (fact["relation"], normalize(fact["answer"]))
+        clusters.setdefault(cluster, []).append(row)
+    sizes = np.array([len(rows) for rows in clusters.values()])
+    differences = np.array([delta[rows].sum() for rows in clusters.values()])
+    draws = np.random.default_rng(42).integers(len(clusters), size=(5000, len(clusters)))
+    replicates = differences[draws].sum(1) / sizes[draws].sum(1)
+    return delta.mean(), np.quantile(replicates, [0.025, 0.975])
 
 
 def comparison(data):
@@ -32,10 +49,8 @@ def comparison(data):
         scores = [accuracy(run[panel]["conditions"][m]) for m in ["rotation", "self", "random", "shuffle"]]
         lines.append("| " + " | ".join([name, layers, *scores]) + " |")
 
-    clean_hits = clean["test"]["raw_hits"]["rotation"]
-    raw_hits = raw["common_clean_test"]["raw_hits"]["rotation"]
-    assert clean["test"]["swaps"] == raw["common_clean_test"]["swaps"]
-    delta = np.mean(clean_hits) - np.mean(raw_hits)
+    facts = {row["id"]: row for row in json.loads(Path("cache/facts.json").read_text())}
+    delta, (lower, upper) = paired_swap_difference(clean["test"], raw["common_clean_test"], facts)
     lines += [
         "",
         f'Both models recalled {data["joint"]} of {data["facts"]:,} candidate facts. '
@@ -45,8 +60,9 @@ def comparison(data):
         "",
         f'The filtered run kept {pct(clean["test"]["retention"])} of its self-swap accuracy '
         f'and the unfiltered run kept {pct(raw["test"]["retention"])}. '
-        f'The two fitted procedures differ by {100 * delta:+.1f} percentage points '
-        "on identical clean swaps, including any effect of reselecting layers.",
+        f'The filtered procedure scores {100 * delta:+.1f} percentage points higher '
+        f'on identical clean swaps (paired 95% CI {100 * lower:+.1f} to {100 * upper:+.1f}). '
+        "This comparison includes any effect of reselecting layers.",
         "",
         "| Filter branch | Train facts | Validation accuracy | Donor-answer clusters in test |",
         "| --- | --- | --- | --- |",

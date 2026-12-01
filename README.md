@@ -39,4 +39,13 @@ scripts/cpu.sh -m platos_key.native granite2
 scripts/cpu.sh -m platos_key.summarize_native
 ```
 
+To rebuild the figures and working tables from the saved results, run:
+
+```bash
+scripts/cpu.sh -m platos_key.figures
+scripts/cpu.sh -m platos_key.results_note
+```
+
+The interpretation notes compare the filtered and unfiltered runs and review the native completions. [Results and choices](results/interpretation.md)
+
 The proposed experiment compares factual, neutral-text, and in-domain map fits. [Pre-registration draft](docs/preregistration.md)
