@@ -100,6 +100,77 @@ def tail_final_logits(model, ids, mask, last, h_after_layer, layer, delta_vec=No
     return logits / getattr(model.config, "logits_scaling", 1.0)
 
 
+class LastTokenTail:
+    """Fast path for `tail_final_logits` when the delta edits only each row's last real token.
+
+    Under causal attention no earlier position sees that edit, so earlier positions' key/value
+    states in the tail layers are cached once per batch and only the edited token is rerun.
+    Rows are re-laid out left-padded so every last token shares one cache position; real
+    tokens keep their original position ids. `check_last_token_tail` asserts agreement.
+    """
+
+    @torch.inference_mode()
+    def __init__(self, model, ids, mask, last, h_after_layer, layer):
+        from transformers import DynamicCache
+
+        self.model, self.layer = model, layer
+        width = ids.shape[1]
+        shift = width - (last + 1)
+        src = torch.arange(width).unsqueeze(0) - shift.unsqueeze(1)
+        valid = src >= 0
+        gather = src.clamp(min=0).unsqueeze(-1).expand(-1, -1, h_after_layer.shape[-1])
+        h_left = torch.where(valid.unsqueeze(-1), torch.gather(h_after_layer, 1, gather), 0.0)
+        self.pos = src.clamp(min=0)
+        self.width = width
+        self.h_last = h_left[:, -1:].clone()
+        self.cache = DynamicCache()
+        # Explicit boolean masks: create_causal_mask sizes keys from cache layer 0, which this
+        # tail-only cache never fills. Padded queries also attend to themselves so no row of
+        # the prefix mask is empty (their outputs are never read).
+        keep = valid[:, :-1]
+        causal = torch.ones(width - 1, width - 1, dtype=torch.bool).tril()
+        prefix_mask = (causal[None] & keep[:, None, :]) | torch.eye(width - 1, dtype=torch.bool)[None]
+        self.step_mask = valid[:, None, None, :]
+        self._run(h_left[:, :-1], torch.arange(width - 1), self.pos[:, :-1], prefix_mask[:, None])
+
+    def _run(self, h, cache_position, position_ids, causal_mask):
+        position_embeddings = self.model.model.rotary_emb(h, position_ids)
+        for block in self.model.model.layers[self.layer:]:
+            out = block(
+                h,
+                attention_mask=causal_mask,
+                position_ids=position_ids,
+                past_key_values=self.cache,
+                use_cache=True,
+                cache_position=cache_position,
+                position_embeddings=position_embeddings,
+            )
+            h = out[0] if isinstance(out, tuple) else out
+        return h
+
+    @torch.inference_mode()
+    def logits(self, delta_vec=None):
+        h = self.h_last.clone()
+        if delta_vec is not None:
+            h += torch.as_tensor(delta_vec, dtype=h.dtype)
+        h = self._run(h, torch.tensor([self.width - 1]), self.pos[:, -1:], self.step_mask)
+        self.cache.crop(self.width - 1)
+        logits = self.model.lm_head(self.model.model.norm(h[:, 0])).float()
+        return logits / getattr(self.model.config, "logits_scaling", 1.0)
+
+
+@torch.inference_mode()
+def check_last_token_tail(model, batch, tail, layer, vec, tol=1e-3):
+    """Assert the cached last-token tail matches the full tail pass with and without a delta."""
+    _, ids, mask, last, h = batch
+    for delta in (None, vec):
+        ref = tail_final_logits(model, ids, mask, last, h, layer, delta_vec=delta)
+        fast = tail.logits(delta)
+        diff = float((ref - fast).abs().max())
+        assert torch.isfinite(fast).all() and diff < tol, f"Last-token tail mismatch: max_diff={diff}"
+    print(f"Verified cached last-token tail (max_abs_diff={diff:.2e})", flush=True)
+
+
 @torch.inference_mode()
 def verify_tail_exactness(model, tokenizer, sample_texts, layer, vec):
     """Assert tail_final_logits matches full hooked forward pass to within 1e-4."""
@@ -182,32 +253,37 @@ def run_fast_diagnostics():
         corpora = json.loads(Path("cache/valence-corpora.json").read_text())
         kl_texts = [row["text"] for row in corpora["neutral_kl"]]
         kl_batches = precompute_prefix_hidden(model, tokenizer, kl_texts, lg_nat, batch_size=32)
+        kl_tails = [LastTokenTail(model, ids, mask, last, h, lg_nat) for _, ids, mask, last, h in kl_batches]
+        for batch, tail in zip(kl_batches, kl_tails):
+            check_last_token_tail(model, batch, tail, lg_nat, vectors["native"])
         base_logp = []
         base_p = []
-        for _, ids, mask, last, h in kl_batches:
-            logits = tail_final_logits(model, ids, mask, last, h, lg_nat, delta_vec=None)
-            lp = F.log_softmax(logits, dim=-1)
+        for tail in kl_tails:
+            lp = F.log_softmax(tail.logits(None), dim=-1)
             base_logp.append(lp)
             base_p.append(lp.exp())
 
         # Include all diag_keys plus all 30 validation control candidates so winners have KL too.
         all_kl_keys = sorted(vectors.keys())
-        kl_table = {}
+        kl_table = result.get("neutral_kl_partial", {})
         for idx_k, key in enumerate(all_kl_keys):
+            if key in kl_table:
+                continue
             vec = vectors[key]
             per_dose = {"0.0": 0.0}
             for dose in NONZERO_DOSES:
                 kls = []
-                for b_i, (_, ids, mask, last, h) in enumerate(kl_batches):
-                    logits = tail_final_logits(model, ids, mask, last, h, lg_nat, delta_vec=dose * vec)
-                    lp_s = F.log_softmax(logits, dim=-1)
+                for b_i, tail in enumerate(kl_tails):
+                    lp_s = F.log_softmax(tail.logits(dose * vec), dim=-1)
                     kl = (base_p[b_i] * (base_logp[b_i] - lp_s)).sum(-1)
                     kls.extend(kl.tolist())
                 per_dose[str(dose)] = float(np.mean(kls))
             kl_table[key] = per_dose
+            result["neutral_kl_partial"] = kl_table
+            atomic_write_json(out_path, result)
             if (idx_k + 1) % 10 == 0 or idx_k == len(all_kl_keys) - 1:
                 print(f"  KL {idx_k+1}/{len(all_kl_keys)} ({monotonic()-t0:.0f}s)", flush=True)
-        result["neutral_kl"] = kl_table
+        result["neutral_kl"] = result.pop("neutral_kl_partial")
         atomic_write_json(out_path, result)
 
     # (c) Next-token valence logit margin on all 240 held-out test prompts.
@@ -218,26 +294,32 @@ def run_fast_diagnostics():
         pos_ids = word_ids(tokenizer, PROBE_WORDS[0])
         neg_ids = word_ids(tokenizer, PROBE_WORDS[1])
         test_batches = precompute_prefix_hidden(model, tokenizer, test_texts, lg_nat, batch_size=32)
+        test_tails = [LastTokenTail(model, ids, mask, last, h, lg_nat) for _, ids, mask, last, h in test_batches]
+        check_last_token_tail(model, test_batches[-1], test_tails[-1], lg_nat, vectors["native"])
 
         def eval_margin(delta_vec):
             margins = np.zeros(len(test_texts), dtype=np.float64)
-            for idxs, ids, mask, last, h in test_batches:
-                logits = tail_final_logits(model, ids, mask, last, h, lg_nat, delta_vec=delta_vec)
+            for (idxs, *_), tail in zip(test_batches, test_tails):
+                logits = tail.logits(delta_vec)
                 m = logits[:, pos_ids].logsumexp(1) - logits[:, neg_ids].logsumexp(1)
                 margins[idxs] = m.numpy()
             return margins
 
-        base_m = eval_margin(None)
-        margin_table = {"_baseline": base_m.tolist()}
+        margin_table = result.get("next_token_margins_partial") or {"_baseline": eval_margin(None).tolist()}
         all_keys = sorted(vectors.keys())
         for idx_k, key in enumerate(all_keys):
+            if key in margin_table:
+                continue
             vec = vectors[key]
             by_dose = {}
             for dose in NONZERO_DOSES:
                 by_dose[str(dose)] = eval_margin(dose * vec).tolist()
             margin_table[key] = by_dose
+            result["next_token_margins_partial"] = margin_table
+            atomic_write_json(out_path, result)
             if (idx_k + 1) % 10 == 0 or idx_k == len(all_keys) - 1:
                 print(f"  margins {idx_k+1}/{len(all_keys)} ({monotonic()-t0:.0f}s)", flush=True)
+        result.pop("next_token_margins_partial", None)
         result["next_token_margins"] = margin_table
         atomic_write_json(out_path, result)
     print(f"fast_diagnostics complete in {monotonic()-t0:.0f}s", flush=True)
