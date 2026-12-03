@@ -52,6 +52,6 @@ Caveats, kept apart from the verdicts:
 2. The next-token margin readout separates the corpora more sharply. It shows in-domain at 94–97%, both factual maps at about 26%, the random direction at 19.9% and the shuffled factual map at −5.5%. The pass for `fact_supp` rests on the generation readout alone.
 3. No supported-subspace control exists for `fact_supp`, which is compared only with full shuffled and random controls.
 4. Retention above 100% for the in-domain maps (127%, and 149% for the position-cut variant) means native steering is not a ceiling on this panel.
-5. The 66-row blinded continuation audit in [valence-blinded-audit.md](valence-blinded-audit.md) has not yet been rated by a person.
+5. The 60-row blinded continuation audit in [valence-blinded-audit.md](valence-blinded-audit.md) has not yet been rated by a person.
 
 The KL and margin diagnostics used a cached last-token tail added after the freeze (`cbfd826`). It matched the frozen full tail to a maximum log-probability difference of 1.7e-5. Generation, scoring and the analysis were unchanged.
