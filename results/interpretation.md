@@ -31,3 +31,27 @@ Training, validation and test were assigned by normalized subject. The best vali
 
 1. **Study valence first (recommended).** Run the same-layer factual, neutral and in-domain comparison on the current pair. Freeze the final prompt manifests, layer choices, doses and outcome rules before the transfer run.
 2. **Make self/other the priority.** Use a fresh calibration that assigns distinct names to the answering speaker and the other person. Require reliable native ownership steering before transferring a direction. The current pilot supplies no reliable native denominator for that question.
+
+## Confirmatory valence results, 3 December
+
+The confirmatory run used the frozen manifest (`a311f29`, sha256 `b6d8d565…a2cf98`) and finished at 10:35 UTC on 3 December 2026. Granite was steered at block 27 of 40 with vectors carried from Qwen block 22 of 28, on 240 test stems in 24 families. Full numbers are in [valence-transfer-notes.md](valence-transfer-notes.md). An independent recomputation from the raw generations, with fresh DistilBERT scores and separate code, reproduced every retention and interval to within bootstrap noise. A review of `valence_analyze.py` against the preregistration found no error that changes a verdict. The analysis code was last changed before the manifest freeze.
+
+Read literally against the preregistered decision rules:
+
+1. H1 is not supported for the full factual map. `fact_full` keeps 45.4% of the native slope (95% CI 19.2–80.2%). Its lower bound is below 30%, and it does not beat the best random direction (+5.6 pp, 97.5% CI −23.6 to +35.3) or the best shuffled factual map (+16.9 pp, −22.3 to +59.8).
+2. H1 is supported, narrowly, for the supported factual map, which the preregistration reports separately. `fact_supp` keeps 66.7% (38.2–107.0%) and beats the shuffled factual map (+38.8 pp, +7.2 to +76.7). Its margin over the random direction (+27.5 pp, +0.5 to +58.4) depends on the bootstrap seed: the lower bound is at or below zero for 14 of 50 seeds. The committed seed gives the stated verdict, but by Monte Carlo noise.
+3. The interpretable null is not supported. The upper bound for `fact_full` is 80.2%, far above 15%.
+4. H2 is supported. The in-domain map exceeds the factual map by 82.8 pp (52.9–119.8), well beyond the 15 pp threshold. The in-domain map keeps 127.5% (101.3–164.5%) and beats both of its controls.
+5. The H3 falsifier triggers, so the subspace decomposition is falsified as preregistered. The in-domain nullspace completion keeps 44.4% (16.1–77.8%), above 15% and excluding zero. The factual nullspace completion behaves as predicted (−9.9%, −28.9 to 6.2).
+6. The H3 dilution clause depends on the undefined phrase "substantially clears". `fact_supp − fact_full` is +21.9 pp (−1.5 to +48.1). Its interval includes zero, but `fact_supp` passes the H1 bar that `fact_full` fails. The pinning clause does not trigger because `fact_supp` passes.
+7. The inconclusive rule does not trigger. `fact_full` therefore lands in an outcome the rules do not name: its interval sits between the two thresholds, and it cannot be separated from the controls.
+
+Caveats, kept apart from the verdicts:
+
+1. Norm-matched arbitrary directions move this readout. The in-domain nullspace completion has cosine +0.008 to the native direction and keeps 1.8% on next-token margins, yet it matches the best random direction (39.6%) and `fact_full` on generated sentiment. These effects sit almost entirely on the positive-dose side. Negative-dose slopes are 0.025 for `fact_full` and 0.006 for the random direction, against 0.252 for the native direction. The H3 falsifier fires on one single-seed draw against a null of zero, and arbitrary directions do not satisfy that null.
+2. The next-token margin readout separates the corpora more sharply. It shows in-domain at 94–97%, both factual maps at about 26%, the random direction at 19.9% and the shuffled factual map at −5.5%. The pass for `fact_supp` rests on the generation readout alone.
+3. No supported-subspace control exists for `fact_supp`, which is compared only with full shuffled and random controls.
+4. Retention above 100% for the in-domain maps (127%, and 149% for the position-cut variant) means native steering is not a ceiling on this panel.
+5. The 66-row blinded continuation audit in [valence-blinded-audit.md](valence-blinded-audit.md) has not yet been rated by a person.
+
+The KL and margin diagnostics used a cached last-token tail added after the freeze (`cbfd826`). It matched the frozen full tail to a maximum log-probability difference of 1.7e-5. Generation, scoring and the analysis were unchanged.
