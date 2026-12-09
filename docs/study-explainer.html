@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plato's Key Explained</title>
+<meta name="claude:search" content="An interactive explainer of a small interpretability study that carries a sentiment steering direction from one language model into another with a fitted rotation. Readers play with a two-dimensional rotation toy, step through real model continuations at different steering doses, and compare preregistered results on charts. It reads like a newspaper science graphic with chapters, live charts and a verdict scorecard.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a science-desk explainer for a newcomer, calm and exact
+   IDEA a transit map between two machines: two "cities" (models) whose coordinates differ, and a key that translates one map onto the other
+   PICTURE the live rotation toy: paired dots in two spaces, a dial that turns one onto the other, and the mood arrow carried across
+   COLOUR deep green ground for the opening, white below; lime-white highlight, coral for the factual key, green for reviews, indigo for prose, grey controls
+   TYPE Inter Tight 700 for display, Inter for text
+   LAYOUT laptop: finding and verdict tally left, toy right; phone: title, toy, controls, then chapters stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#0d1714,#e8efec);--mute:light-dark(#56635e,#9fb0a9);--rule:light-dark(#dde3e0,#2a3531);--panel:light-dark(#f3f6f4,#17201d);
+--hero:light-dark(#00463c,#00352d);--heroink:#ffffff;--lime:#e6f5c8;--coral:light-dark(#e2492f,#ff7a63);
+--fac:light-dark(#e2492f,#ff7a63);--ind:light-dark(#0f8a5f,#3cc98f);--neu:light-dark(#4b5fd6,#8d9bff);--ctl:light-dark(#6b7570,#7d8a85);--nat:light-dark(#0d1714,#e8efec);
+--ok:light-dark(#0f8a5f,#3cc98f);--bad:light-dark(#c63a24,#ff7a63);--amb:light-dark(#a86b00,#f0b443)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:var(--heroink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero p{color:#d9e9e2}
+.hero .lede{font-size:18px;color:#fff}
+.kicker{font-size:14px;color:var(--lime);margin-bottom:12px}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff33;margin-top:22px;border:1px solid #ffffff33}
+.tally div{background:var(--hero);padding:12px 14px}
+.tally b{display:block;font:700 28px/1.1 "Inter Tight",sans-serif;color:var(--lime);white-space:nowrap}
+.tally span{font-size:13px;color:#cfe3da}
+.toy{background:#ffffff0d;border:1px solid #ffffff30;border-radius:10px;padding:14px}
+.toyfig{position:relative;height:330px}
+.toyfig svg{position:absolute;inset:0;width:100%;height:100%}
+.toyctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px;font-size:14px}
+.toyctl label{display:flex;align-items:center;gap:8px;flex:1 1 220px}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.readout div{background:#00000026;border-radius:6px;padding:8px 10px;font-size:13px;color:#cfe3da}
+.readout b{display:block;font:700 20px/1.2 "Inter Tight",sans-serif;color:#fff;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:transparent;flex:1;accent-color:var(--coral)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:currentColor;opacity:.35}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--coral);margin-top:-8px;border:3px solid #fff}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:currentColor;opacity:.35}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--coral);border:3px solid #fff}
+button,.chip{font:600 14px Inter,sans-serif;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:9px 15px;cursor:pointer;min-height:40px}
+button:hover,.chip:hover{border-color:var(--ink)}
+button:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero button{background:transparent;color:#fff;border-color:#ffffff66}
+.hero button[aria-pressed=true]{background:var(--lime);color:#00463c;border-color:var(--lime)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:7px 11px;border-radius:999px;white-space:nowrap;color:var(--mute)}
+nav.toc a.on{background:var(--panel);color:var(--ink)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--coral);width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.num{font-variant-numeric:tabular-nums}
+.term{border-bottom:1.5px dotted var(--mute);cursor:help}
+#tip{position:fixed;z-index:20;max-width:300px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:10px 12px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:8px}
+.step{border-top:3px solid var(--ink);padding-top:10px}
+.step b{font-family:"Inter Tight",sans-serif;font-size:17px;display:block;margin-bottom:4px}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 9.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.bars .track{position:relative;height:18px;background:var(--panel);border-radius:3px}
+.bars .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.bars .ci{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%)}
+.bars .ci::before,.bars .ci::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--ink)}
+.bars .ci,.bars .ci::before,.bars .ci::after{box-shadow:0 0 0 1px var(--bg)}
+.bars .ci::before{left:0}.bars .ci::after{right:0}
+.bars .v{text-align:right;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px);align-items:start}
+select{font:500 16px Inter,sans-serif;padding:9px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+.ladder{display:grid;gap:6px}
+.rung{display:grid;grid-template-columns:3.6em minmax(0,1fr) 4.8em;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;border:1px solid var(--rule);cursor:pointer;background:var(--bg);text-align:left;font:inherit;color:inherit}
+.rung.on{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--coral)}
+.rung .d{font:700 15px "Inter Tight",sans-serif;white-space:nowrap}
+.rung .t{font-size:15px}
+.rung .t i{color:var(--mute);font-style:normal}
+.meter{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--bad),#c9c9c9 50%,var(--ok));position:relative}
+.meter span{position:absolute;top:-4px;width:4px;height:16px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;min-height:36px}
+.legend .chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.legend .chip[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--ink);border-width:2px}
+.legend .chip[aria-pressed=false]{opacity:.45}
+.corp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.corp .card{border:1px solid var(--rule);border-radius:10px;padding:14px;border-top:5px solid}
+.corp ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+.corp li{margin-bottom:4px;overflow-wrap:anywhere}
+.energy{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:8px 0 4px;border:1px solid var(--rule)}
+.energy div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:light-dark(#fff,#0f1513);white-space:nowrap;transition:flex-basis .4s}
+.verdicts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vc:last-child{grid-column:span 2}
+@media(max-width:1100px){.verdicts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.verdicts{grid-template-columns:minmax(0,1fr)}.vc:last-child{grid-column:auto}}
+.vc{border:1px solid var(--rule);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.vc .st{align-self:flex-start;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:999px;color:light-dark(#fff,#0f1513)}
+.vc h3{margin:0;font-size:18px}
+.vc p{font-size:15px;margin:0;color:var(--mute)}
+.vc .big{font:700 26px/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.mini{height:30px;position:relative;margin-top:4px}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap.timeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid #ffffff44}
+.timeline div{padding:10px 10px 0 0;font-size:13px;color:#cfe3da;position:relative}
+.timeline div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--lime)}
+.timeline div.todo::before{background:transparent;border:2px solid var(--lime)}
+.timeline b{display:block;color:#fff;font-size:14px}
+.caveats{counter-reset:c;display:grid;gap:12px}
+details{border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+.callout{border-left:4px solid var(--coral);padding:4px 0 4px 14px;margin:16px 0}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:900px){.hero .wrap,.two,.lab{grid-template-columns:minmax(0,1fr)}.hero .wrap.timeline{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}}
+@media(max-width:640px){.rung{grid-template-columns:2.6em minmax(0,1fr) 3.6em;gap:8px;padding:8px 10px}.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.corp{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:7.5em minmax(0,1fr) 7.6em;font-size:14px}.readout b{font-size:17px}table{font-size:13px}th,td{padding:6px 4px}.toyfig{height:280px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="kicker">Plato's Key · a small preregistered study, 30 November to 3 December 2026</div>
+   <h1>Can a rotation fitted on facts carry a model's mood dial into another model?</h1>
+   <p class="lede" style="margin-top:16px">Partly, and not convincingly. A rotation fitted on reviews carried the whole effect. One fitted on facts carried about half, which a random push of the same size nearly matched.</p>
+   <p>Two small open language models, Qwen2.5-1.5B and Granite-3.1-2B, store information as long lists of numbers. This study fits a translation between their internal spaces, a rotation called the key, then uses it to carry a "make this more positive" direction from one model into the other. This page walks through every step, with the real numbers and real model outputs.</p>
+   <div class="tally">
+    <div><b>41.1%</b><span>facts carried across in the replication</span></div>
+    <div><b>127%</b><span>mood effect kept with a review-fitted key</span></div>
+    <div><b>45%</b><span>mood effect kept with the fact-fitted key</span></div>
+    <div><b>40%</b><span>kept by the best random push</span></div>
+   </div>
+  </div>
+  <div class="toy" aria-label="Rotation toy">
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline">
+    <b style="font-family:'Inter Tight';font-size:17px">Try it: turn the dial until the dots line up</b>
+    <span class="note" style="color:#cfe3da">A flat cartoon of the real 1,536 → 2,048-number spaces</span>
+   </div>
+   <div class="toyfig"><svg id="toy"></svg></div>
+   <div class="toyctl">
+    <label for="ang">Rotation <input id="ang" type="range" min="-180" max="180" value="-70" step="1"></label>
+    <button id="solve">Solve it</button>
+    <button id="shuf" aria-pressed="false">Shuffle the pairs</button>
+   </div>
+   <div class="readout">
+    <div>Mismatch<b id="err">–</b></div>
+    <div>Arrow match<b id="cos">–</b></div>
+    <div>Angle<b id="angv">–</b></div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap timeline">
+  <div><b>30 Nov</b>Stage 1: replicate the fact swap</div>
+  <div><b>30 Nov</b>Pilot: can each model be steered?</div>
+  <div><b>1 Dec</b>The study lead (Paul) approves the preregistration</div>
+  <div><b>2 Dec</b>Both models pass the gate; manifest frozen</div>
+  <div><b>3 Dec</b>Confirmatory run and verdicts</div>
+  <div><b>9 Dec</b>Three exploratory follow-ups</div>
+  <div class="todo"><b>Open</b>Blinded audit, 60 rows, unrated</div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Chapters"><div class="wrap" id="tocwrap">
+ <a href="#idea">1 · The idea</a><a href="#stage1">2 · Facts</a><a href="#steer">3 · Steering</a><a href="#design">4 · The test</a><a href="#lab">5 · Steering lab</a><a href="#results">6 · Results</a><a href="#verdicts">7 · Verdicts</a><a href="#caveats">8 · Caveats</a><a href="#followups">9 · Follow-ups</a><a href="#glossary">Glossary</a>
+</div><div id="prog"></div></nav>
+
+<section class="band" id="idea"><div class="wrap">
+ <h2>1. Two models, two private coordinate systems</h2>
+ <div class="two">
+  <div>
+   <p>While a language model reads a sentence, each word position carries a <span class="term" data-tip="The vector of numbers a model passes from one layer to the next at a word position. Qwen's has 1,536 numbers, Granite's 2,048.">hidden state</span>: a list of numbers that changes as it passes through the model's stack of <span class="term" data-tip="One processing step in the model's stack. Qwen has 28 blocks, Granite 40. 'Block 22' means the output of the 22nd.">blocks</span>. Two different models trained on similar text plausibly learn similar concepts, but they write them in incompatible coordinates. Qwen's list is 1,536 numbers long and Granite's is 2,048.</p>
+   <p>In November 2026, Stanford's Hazy Research group described <b>Plato's Key</b>: show both models the same inputs, collect the pairs of hidden states, and find the single rotation (plus one overall scale) that best maps one model's states onto the other's. This is an <span class="term" data-tip="A classical method that finds the rotation (and optionally scale) that best aligns one set of points with another, given known pairs. It cannot stretch or bend the space.">orthogonal Procrustes</span> fit. A rotation cannot bend or stretch the space, so it keeps lengths and angles intact. If a rotation fits well, the two models share a lot of geometry.</p>
+   <p>The toy above shows the same idea in two dimensions. Each white dot is a Granite state and each coral dot the matching Qwen state after turning. <b>Solve it</b> finds the best angle in one step. The white arrow is Granite's own mood direction (chapter 3), and the coral arrow is Qwen's, turned by the same dial. When the dots line up, the arrows line up too, and the arrow match, a <span class="term" data-tip="How closely two directions point the same way: 1 is identical, 0 is at right angles, −1 is opposite.">cosine</span>, approaches 1.</p><p><b>Shuffle the pairs</b> scrambles which dot goes with which. The points stay the same but the pairing is lost. A key fitted on shuffled pairs therefore shows how much of any effect comes from the pairing itself, which makes it a useful control.</p>
+  </div>
+  <div class="panel">
+   <h3 style="margin-top:0">The recipe, in four moves</h3>
+   <div class="steps" style="grid-template-columns:minmax(0,1fr)">
+    <div class="step"><b>Collect pairs</b>Run the same 506 inputs through both models. Save each model's hidden state at the same word.</div>
+    <div class="step"><b>Centre</b>Subtract each model's average state, so the fit is about shape, not position.</div>
+    <div class="step"><b>Rotate and scale</b>Stack the centred states into two tables, X for Qwen and Y for Granite, one row per input. A standard matrix factorisation, the singular value decomposition X<sup>⊤</sup>Y = UΣV<sup>⊤</sup>, gives the best rotation directly: UV<sup>⊤</sup>. One scale factor matches the overall spread of the two tables.</div>
+    <div class="step"><b>Use it</b>Push any Qwen state or direction through the rotation to get its Granite counterpart.</div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="stage1" style="background:var(--panel)"><div class="wrap">
+ <h2>2. Stage 1: does the key carry facts? Yes, about as well as Stanford found</h2>
+ <div class="two">
+  <div>
+   <p>The first job was to reproduce the original claim on this exact pair of models. The test is a <b>fact swap</b>. Granite reads "The mother tongue of <i>Danielle Darrieux</i> is", but at the last word of the name its hidden state is replaced with Qwen's state for a <i>different</i> person, rotated into Granite's space. It counts as a hit if Granite then answers with the other person's answer.</p>
+   <p>From 8,800 <span class="term" data-tip="A public benchmark of simple subject-relation-answer facts, such as 'Mac OS was created by Apple'.">CounterFact</span> facts, both models recalled 1,309 correctly. Two filters followed. One removed 384 facts whose answer appears inside the name itself, which makes the swap trivial. The other removed 8 whose name sits at the very first word, where both models store unusually huge numbers. That left 917 clean facts. Those were split by subject into 506 for fitting, a validation set for choosing layers, and a test set. The best layer pair was Qwen block 12 → Granite block 14.</p>
+   <div class="callout">The rotated Qwen state changed Granite's answer on <b>92 of 224</b> clean test swaps (41.1%). Stanford reported a 41% median. Granite's own state for the other person, the <span class="term" data-tip="Granite's own hidden state for the donor subject, swapped in. This is the best a perfect translation could do.">self-swap</span> ceiling, managed 46.0%, so the key kept 89% of what was possible.</div>
+   <p class="note">The intervals are 95% ranges from resampling whole relation-and-answer groups many times (a bootstrap). One relation, native language, supplied 35 of the 92 hits, so the clusters matter. Both filters were applied together, so the run cannot separate their effects. Without them the score was 32.4%. On the same 224 swaps, the filtered procedure scored 1.3 points higher (95% interval −7.7 to +12.3), so most of the gap between 41.1% and 32.4% comes from which swaps were tested.</p>
+  </div>
+  <div>
+   <div class="seg" role="group" aria-label="Which layers">
+    <button class="chip" data-s1="a" aria-pressed="true">Fit layers 12 → 14</button>
+    <button class="chip" data-s1="b" aria-pressed="false">At the mood layers 22 → 27</button>
+   </div>
+   <div class="bars" id="s1bars"></div>
+   <p class="note" id="s1note" style="margin-top:10px"></p>
+   <h3>Example fitting pairs (the "factual anchors")</h3>
+   <ul id="factlist" class="note" style="padding-left:18px"></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="steer"><div class="wrap">
+ <h2>3. Steering: each model has a mood dial of its own</h2>
+ <div class="two">
+  <div>
+   <p>A <span class="term" data-tip="A direction in hidden-state space. Adding it while the model generates pushes the output along some property, here positive or negative tone.">steering vector</span> is a direction you add to a model's hidden state while it writes. The study builds a <b>valence</b> (positive versus negative) direction the simple way. It averages the hidden states for 128 positive phrasings, subtracts the average for 128 matched negative ones, and keeps the difference.</p>
+   <p>Then it adds that direction, multiplied by a <span class="term" data-tip="How much of the direction to add. Dose 1 means one full native direction length; dose −1 means the same length the other way.">dose</span>, to the output of one chosen block, at the last word of the prompt and at every word the model generates. Doses run from −1 to +1. A fixed sentiment classifier, <span class="term" data-tip="A small public sentiment model trained on movie-review sentences (SST-2). It gives the probability that a text is positive. It never sees the prompt, only the continuation.">DistilBERT SST-2</span>, then reads only the continuation and scores how positive it is.</p>
+   <p>Before any transfer, each model had to pass a <b>calibration gate</b> on 24 fresh prompts. Going from −1 to +1 had to raise the positive score by at least 10 points, with a confidence interval above zero, and at least 90% of outputs had to stay coherent. Both models passed easily. Granite rose 64 points and Qwen 50. A random direction of the same length produced no reliable change (Granite −4 points, Qwen −13, with both intervals spanning zero).</p>
+   <p class="note">The pilot also tried a self-versus-other direction ("whose toe hurts?"). It shifted pronouns, but neither model reliably claimed the pain as its own, so the study set it aside. Without a reliable native effect there is nothing to measure a transferred direction against.</p>
+  </div>
+  <div>
+   <div class="seg" role="group" aria-label="Model">
+    <button class="chip" data-m="granite2" aria-pressed="true">Granite (recipient)</button>
+    <button class="chip" data-m="qwen15" aria-pressed="false">Qwen (donor)</button>
+   </div>
+   <div class="panel">
+    <b>Layer choice: how far the mood moves the next word at each candidate block</b>
+    <div class="fig" style="min-height:220px"><svg id="layers"></svg></div>
+    <p class="note" style="margin:0" id="layernote"></p>
+   </div>
+   <div class="panel" style="margin-top:14px">
+    <b>Calibration gate: mean positive score at dose −1, 0, +1</b>
+    <div class="bars" id="gatebars"></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="design" style="background:var(--panel)"><div class="wrap">
+ <h2>4. The real test: does it matter what you fit the key on?</h2>
+ <p>Earlier work found that the fitting text matters for a different kind of translation (a ridge regression map), and that a rotation fitted on topic-relevant text can carry a safety direction. No one had compared fitting texts for the rotation itself. This study does, and asks a sharper question. A key fitted only on facts gets pinned down in the directions those facts happen to cover. Does it align the models' <i>general</i> coordinate system, or only that slice? The design holds everything fixed except the text used to fit the key: the same number of pairs (506), the same layers (Qwen 22 → Granite 27) and the same doses.</p>
+ <div class="corp" id="corp"></div>
+ <h3>Why "supported" and "nullspace" keys exist</h3>
+ <div class="two">
+  <div>
+   <p>Fitting 506 pairs in a 1,536-number space leaves most directions undetermined. The anchors pin down at most 505 directions (501 for the fact key, 504 for the first review sample). The study calls these the <span class="term" data-tip="The part of the rotation that the anchor pairs actually determine: U_r V_rᵀ in the singular value decomposition.">supported</span> part. The math then fills in the remaining 1,000-plus (1,035 for facts) with an arbitrary completion, the <span class="term" data-tip="The arbitrary remainder of the rotation, U_⊥ V_⊥ᵀ, which the anchors say nothing about.">nullspace</span> part.</p>
+   <p>The fact key and one review key are tested three ways: <b>full</b> (the standard Plato's Key), <b>supported</b> (only the pinned part), and <b>nullspace</b> (only the arbitrary part). The prose key is tested full and supported. Every carried vector is rescaled to the length of Granite's own mood direction, so only its direction matters. The prediction was that the nullspace part should do nothing.</p>
+   <p>The bar shows what share of the squared length (the <i>energy</i>) of Qwen's mood direction lies in the pinned directions, using the first sample of each corpus. Reviews pin 93% of it, facts only 44%.</p>
+  </div>
+  <div class="panel">
+   <div class="seg" role="group" aria-label="Corpus" id="energyseg"></div>
+   <div class="energy" id="energy"></div>
+   <div class="note" id="ecap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"></div>
+   <h3>Controls: what "better than chance" means here</h3>
+   <p style="font-size:15px">A <b>random</b> control adds a random direction of the same length. A <b>shuffled</b> control fits the key after scrambling which Qwen state goes with which Granite state. For each, 10 seeded draws were tried on a separate 40-prompt panel, and only the strongest went to the test. That makes the controls deliberately tough.</p>
+  </div>
+ </div>
+ <h3>What was promised in advance</h3>
+ <div class="steps">
+  <div class="step"><b>H1 · facts carry some mood</b>The fact key keeps at least 30% of Granite's native effect, judged on the low end of its 95% interval, and beats both the random and shuffled controls.</div><div class="step"><b>Interpretable null · facts carry nothing</b>The fact key's whole interval sits under 15% while the review key clearly works.</div>
+  <div class="step"><b>H2 · the fitting text matters</b>The review key keeps at least 15 points more than the fact key, again judged on the low end of the interval for the difference.</div>
+  <div class="step"><b>H3 · only the pinned part works</b>The nullspace parts do nothing: under 15%, with an interval that includes zero. A second clause: if the pinned fact key substantially beats the full one while the full one fails, the arbitrary part is diluting it.</div><div class="step"><b>Inconclusive</b>Intervals that cross both the 15% and 30% lines, a review key that fails its controls, or broken output.</div>
+  <div class="step"><b>How it's scored</b><span class="term" data-tip="For each prompt, fit a straight line of positive score against dose. Average those slopes over all prompts, then divide by the same average for Granite's own direction. 100% means the carried direction works as well as Granite's own.">Retention</span> is the carried slope over the native slope. The 240 test prompts come from 24 families, so 10,000 <span class="term" data-tip="Resample the 24 prompt families with replacement many times, recompute everything, and read the middle 95% (or 97.5%) of the results as the interval.">family bootstrap</span> resamples give the intervals.</div>
+ </div>
+</div></section>
+
+<section class="band" id="lab"><div class="wrap">
+ <h2>5. Steering lab: real Granite continuations</h2>
+ <p>These are actual outputs from the confirmatory run. Pick a prompt and a steering source, and every dose is shown with its positive score. Granite's own direction turns every one of these prompts from negative at −1 to positive at +1, though the steps in between are uneven. The classifier's scores sit mostly near 0% or 100%. See how the fact key and a random direction compare.</p>
+ <div class="lab">
+  <div class="panel">
+   <label for="stem"><b>Prompt</b></label>
+   <select id="stem" style="margin:6px 0 14px"></select>
+   <b>Steer with</b>
+   <div class="seg" id="condseg" role="group" aria-label="Condition"></div>
+   <p class="note" id="conddesc"></p>
+   <label for="dose" style="display:flex;gap:10px;align-items:center;color:var(--ink)"><b>Dose</b><input id="dose" type="range" min="0" max="4" value="4" step="1" style="color:var(--ink)"><b id="dosev" class="num">+1</b></label>
+  </div>
+  <div>
+   <p style="font-size:18px;margin-bottom:10px" id="prompt"></p>
+   <div class="ladder" id="ladder"></div>
+   <p class="note" style="margin-top:10px">Dose 0 is the unsteered output, the same for every source. These eight prompts, each from a different family, come from the 73 where Granite's own direction swings the score by nearly 100 points, so they flatter the native direction. Across all 240 prompts the unsteered mean is 43.9% positive.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="results" style="background:var(--panel)"><div class="wrap">
+ <h2>6. Results: the review key kept the full effect; the fact key kept about half, close to the best random direction</h2>
+ <div class="two">
+  <div>
+   <b>Mean positive score by dose across 240 prompts</b>
+   <div class="seg" role="group" aria-label="Readout">
+    <button class="chip" data-ro="gen" aria-pressed="true">Generated text (primary)</button>
+    <button class="chip" data-ro="mar" aria-pressed="false">Next-word margin</button>
+   </div>
+   <div class="fig"><svg id="curves"></svg></div>
+   <div class="legend" id="legend"></div><p class="note" style="margin-top:8px">Tap a name to show or hide its line. Four start hidden.</p>
+  </div>
+  <div>
+   <b>Retention with 95% interval</b>
+   <div class="seg" role="group" aria-label="Readout for retention">
+    <button class="chip" data-ro2="gen" aria-pressed="true">Generated text</button>
+    <button class="chip" data-ro2="mar" aria-pressed="false">Next-word margin</button>
+   </div>
+   <div class="fig" style="min-height:440px"><svg id="forest"></svg></div>
+   <p class="note">Dashed lines mark the preregistered 15% and 30% bars. The review and prose keys were fitted on three samples of 506 and their slopes averaged. The review nullspace used one sample. The fact key uses all 506 facts, so it has no sampling.</p>
+  </div>
+ </div>
+ <div class="two" style="margin-top:24px">
+  <div>
+   <h3>Reading the two charts together</h3>
+   <p>On generated text, the review keys lead, full and pinned (127% and 126%). The fact key keeps 45%, about the same as the best random direction (40%) and the review key's arbitrary nullspace part (44%). That nullspace vector is almost exactly at right angles to Granite's mood direction (cosine +0.008).</p>
+   <p>Switch to the <b>next-word margin</b>, a more direct readout of how much the mood pushes the next word. The picture sharpens. Reviews keep 94–97%, both fact keys about 26%, random 20%, and the review nullspace 2%. Much of the generated-text effect from weak vectors seems to come from <i>any</i> push of that size, not from carrying the mood direction.</p>
+  </div>
+  <div>
+   <h3>Key contrasts</h3>
+   <div class="scroll"><table id="contr"></table></div>
+   <p class="note">Control comparisons use 97.5% intervals because each key faces two controls. Threshold and corpus contrasts use 95%. Gaps are the bootstrap mean of each paired difference, so they can differ by up to about 0.7 points from subtracting two retentions shown elsewhere.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="verdicts"><div class="wrap">
+ <h2>7. Verdicts, read literally against the rules</h2>
+ <p>The preregistration fixed the decision rules before any transferred run. An independent recomputation from the raw generations, with fresh classifier scores and separate code, reproduced every retention and interval to within bootstrap noise. Each strip below shows the estimate and its 95% interval; dashed coral lines mark 15% and 30%, and the grey tick marks 100%.</p>
+ <div class="verdicts" id="vcards"></div>
+</div></section>
+
+<section class="band" id="caveats" style="background:var(--panel)"><div class="wrap">
+ <h2>8. Why the verdicts need a caveat</h2>
+ <div class="two">
+  <div class="caveats">
+   <details open><summary>Random directions move this readout too, mostly upward</summary><p style="margin-top:8px">The chart splits each slope into the negative half (−1 to 0) and the positive half (0 to +1). Granite's own direction does most of its work on the negative side (25.2 against 12.9). The fact key and the random direction do almost all of theirs on the positive side (negative-side slopes 2.5 and 0.6). There, pushing the model in almost any direction seems to make it a bit more upbeat. The review nullspace is more even (6.1 negative, 8.3 positive), so its 44% is not only a positive-side effect. The H3 falsifier assumed an arbitrary direction would score zero. Random directions here score above zero, and the falsifier fired on a single draw of the review nullspace.</p></details>
+   <details><summary>The margin readout separates the corpora far more sharply</summary><p style="margin-top:8px">Reviews 94–97%, facts about 26%, random 20%, shuffled facts −5.5%. The narrow H1 pass for the supported fact key rests on the generated-text readout alone.</p></details>
+   <details><summary>The supported fact key had no matching control</summary><p style="margin-top:8px">It was compared with full-size random and shuffled controls only. The 9 December follow-up added controls confined to the same slice, and against the shuffled one the H1 pass no longer holds (chapter 9).</p></details>
+   <details><summary>The H1 pass for the supported key is seed-fragile</summary><p style="margin-top:8px">Its margin over the random direction is +27.5 points (+0.5 to +58.4). Rerunning the bootstrap with 50 seeds put the lower bound at or below zero 14 times. The committed seed passes, but by Monte Carlo noise.</p></details>
+   <details><summary>Retention above 100% means native steering is not a ceiling</summary><p style="margin-top:8px">The review keys keep 127%, and 149% for the position-cut variant. Granite's own direction, built from 256 short frames, is not the strongest possible push on this panel.</p></details>
+   <details><summary>Nobody has read the outputs blind yet</summary><p style="margin-top:8px">A 60-row sample of ±1 continuations, with condition and dose hidden, waits for a human rating. Coherence was 100% on the automatic check for nearly every condition.</p></details>
+  </div>
+  <div>
+   <b>Slope on each side of zero</b>
+   <div class="fig" style="min-height:380px"><svg id="split"></svg></div>
+   <p class="note">Slope is the change in positive score, in points, per unit of dose. Left bars cover dose −1 to 0 and right bars 0 to +1. Both are drawn outward although all are rises.</p>
+  </div>
+ </div>
+ <h3>Secondary arms</h3>
+ <div class="scroll"><table id="sec"></table></div>
+ <p class="note">The first two rows are the main keys on the same single sample, for reference. The swap-layer keys were fitted on states from blocks 12 → 14 and then used to carry the mood direction taken at blocks 22 → 27. That failed for the fact key and weakened the review key, while the prose key kept 91%. Cutting the review anchors to the facts' word positions left the review key about where it was (149% against 150%). Complete prose sentences scored lower on generated text (30% against 57%) but slightly higher on the margin. These are single-sample arms with wide intervals and no direct test.</p>
+</div></section>
+
+<section class="band" id="followups"><div class="wrap">
+ <h2>9. Follow-ups: the fact key's narrow pass fades, and the falsifier rests on the largest of six draws</h2>
+ <p>After the verdicts, the study lead approved three extra analyses on 9 December. They were chosen after seeing the results, so they are exploratory. They cannot change the preregistered verdicts, but they show how much weight each verdict can bear. Where they apply, they reuse the same prompts, doses, classifier, bootstrap and best-of-10 control rule.</p>
+ <div class="two">
+  <div>
+   <h3>1. A fair control for the pinned fact key</h3>
+   <p>The pinned fact key only reaches a 501-dimensional slice of Granite's space. Here it faces two controls confined to the same slice: a random direction inside the slice, and the pinned part of a shuffled-pair fact key. Each control is the best of 10 draws.</p>
+   <div class="seg" role="group" aria-label="Readout for pinned controls">
+    <button class="chip" data-pr="gen" aria-pressed="true">Generated text</button>
+    <button class="chip" data-pr="mar" aria-pressed="false">Next-word margin</button>
+   </div>
+   <div class="bars" id="pinbars"></div>
+   <p style="margin-top:12px">On generated text, the pinned fact key beats the random slice control by <b id="pc1"></b>. Against the shuffled slice control, the interval includes zero: <b id="pc2"></b>. With these controls, its H1 pass would not hold. On the next-word margin, both slice controls sit near zero while the pinned fact key keeps 26%. So it carries something real but small, and on generated text it can't be separated from the pinned part of a shuffled fact key.</p>
+  </div>
+  <div>
+   <h3>2. Five more draws of the arbitrary part</h3>
+   <p>The H3 falsifier fired on one draw of the review key's arbitrary part. There are now five more: the arbitrary parts for the other two review samples, and three completions picked at random from all the rotations that fit the anchors equally well.</p>
+   <div class="fig" style="min-height:300px"><svg id="nullsvg"></svg></div>
+   <p>The original draw is the largest of the six, and none of the new ones triggers the falsifier. Single arbitrary draws still push the readout by real amounts in either direction: two intervals clear zero, one on each side. On average the arbitrary part does nothing. Pooled by sample, it keeps <b id="npool"></b>. The recorded verdict stands, because the rule was fixed on one draw.</p>
+  </div>
+ </div>
+ <h3>3. Does geometric similarity predict transfer?</h3>
+ <div class="two">
+  <div>
+   <p>Radical Numerics' geometric imprinting work measures how alike two models are with a Procrustes similarity score: 1 means one model's states are an exact rotated copy of the other's. Here it is computed on the 506 anchor pairs at each layer pair. It is then set against how well things transfer at that pair: Stage 1 fact swaps across 44 layer pairs, and the mood direction's next-word margin across 25.</p>
+   <p>The raw score barely predicts anything, because 506 points in a 1,536-number space can be lined up well by chance. Even shuffled pairs score 0.46 to 0.79. Subtracting that shuffled baseline (<i>excess</i>) or testing on held-out pairs fixes much of it.</p>
+   <p>At every layer pair, review keys carry far more of the mood direction than fact keys. The raw score misses this, rating the fact anchors as more similar at 15 of 25 pairs. The corrected scores get it right at 24 of 25. Among the fact keys themselves, though, no similarity score predicts how much of the mood survives.</p>
+  </div>
+  <div class="panel">
+   <div class="seg" role="group" aria-label="Transfer measure">
+    <button class="chip" data-gd="f" aria-pressed="true">Stage 1 fact swaps</button>
+    <button class="chip" data-gd="v" aria-pressed="false">Mood margin</button>
+   </div>
+   <div class="seg" role="group" aria-label="Similarity measure">
+    <button class="chip" data-gm="3" aria-pressed="false">Raw similarity</button>
+    <button class="chip" data-gm="4" aria-pressed="true">Excess over shuffled</button>
+    <button class="chip" data-gm="5" aria-pressed="false">Held-out fit</button>
+   </div>
+   <div class="fig" style="min-height:320px"><svg id="geosvg"></svg></div>
+   <p class="note" id="geonote" style="margin:0"></p>
+  </div>
+ </div>
+ <p class="note">Full numbers: results/valence-followup-notes.md. The p-values shuffle similarity only among layer pairs that share a Granite layer, and still treat donor layers as independent, so read them loosely.</p>
+</div></section>
+
+<section class="band" id="glossary" style="background:var(--panel)"><div class="wrap">
+ <h2>Glossary and where things live</h2>
+ <div class="two">
+  <div class="scroll"><table id="gloss"></table></div>
+  <div>
+   <h3 style="margin-top:0">What is left</h3>
+   <p>The three follow-ups in chapter 9 ran on 9 December. One open item remains:</p>
+   <ol style="padding-left:20px">
+    <li>A person rating the 60 blinded continuations.</li>
+   </ol>
+   <h3>Files</h3>
+   <p class="note" style="overflow-wrap:anywhere">Preregistration: docs/preregistration.md · Frozen manifest: results/valence-manifest.json · Main numbers: results/valence-transfer-notes.md · Verdicts: results/interpretation.md · Stage 1: results/replication-notes.md · Follow-ups: results/valence-followup-notes.md</p>
+  </div>
+ </div>
+</div></section>
+<footer class="band"><div class="wrap note">Built from the committed results, including the 9 December follow-ups. Models: Qwen/Qwen2.5-1.5B and ibm-granite/granite-3.1-2b-base, both base checkpoints in float32 on a CPU. Generations: greedy, 16 tokens (24 for the calibration gate).</div></footer>
+<div id="tip" aria-hidden="true"></div>
+
+<script>
+{
+const D = {"baseline": 0.4394, "conds": {"native": {"slope": 0.1752, "ret": 1.0, "ci": [1.0, 1.0], "neg": 0.2518, "pos": 0.1293, "mret": 1.0, "mci": [1.0, 1.0], "means": [0.1876, 0.4025, 0.4394, 0.5164, 0.5687], "mmeans": [0.144, 1.488, 2.845, 4.093, 5.133], "kl": [0.034, 0.0084, 0.0, 0.0071, 0.0259], "coh": 1.0}, "indomain_full": {"slope": 0.2234, "ret": 1.275, "ci": [1.0126, 1.6447], "neg": 0.2244, "pos": 0.2424, "mret": 0.9365, "mci": [0.9206, 0.9533], "means": [0.215, 0.3759, 0.4394, 0.5593, 0.6818], "mmeans": [0.293, 1.578, 2.845, 4.004, 4.972], "kl": [0.0464, 0.0111, 0.0, 0.0092, 0.0336], "coh": 1.0}, "indomain_supp": {"slope": 0.2215, "ret": 1.2643, "ci": [1.0191, 1.5837], "neg": 0.2336, "pos": 0.2275, "mret": 0.9703, "mci": [0.9529, 0.9892], "means": [0.2058, 0.3716, 0.4394, 0.5572, 0.6669], "mmeans": [0.203, 1.527, 2.845, 4.051, 5.046], "kl": [0.047, 0.0113, 0.0, 0.0094, 0.0346], "coh": 0.9958}, "indomain_s20261130_null": {"slope": 0.0778, "ret": 0.4442, "ci": [0.1613, 0.7783], "neg": 0.0608, "pos": 0.0831, "mret": 0.0185, "mci": [-0.0141, 0.0475], "means": [0.3786, 0.3962, 0.4394, 0.4975, 0.5225], "mmeans": [2.797, 2.822, 2.845, 2.867, 2.89], "kl": [0.0214, 0.0055, 0.0, 0.0053, 0.0203], "coh": 1.0}, "neutral_full": {"slope": 0.0858, "ret": 0.4895, "ci": [0.2345, 0.8099], "neg": 0.0425, "pos": 0.1255, "mret": 0.383, "mci": [0.3563, 0.4121], "means": [0.3969, 0.4179, 0.4394, 0.5107, 0.5649], "mmeans": [1.8, 2.346, 2.845, 3.304, 3.73], "kl": [0.026, 0.0065, 0.0, 0.006, 0.0235], "coh": 1.0}, "neutral_supp": {"slope": 0.1359, "ret": 0.7758, "ci": [0.4935, 1.1374], "neg": 0.0859, "pos": 0.1802, "mret": 0.5426, "mci": [0.5094, 0.5799], "means": [0.3535, 0.3914, 0.4394, 0.5389, 0.6196], "mmeans": [1.373, 2.14, 2.845, 3.498, 4.108], "kl": [0.0297, 0.0072, 0.0, 0.0066, 0.0255], "coh": 1.0}, "fact_full": {"slope": 0.0796, "ret": 0.4541, "ci": [0.1921, 0.8017], "neg": 0.0248, "pos": 0.1362, "mret": 0.2651, "mci": [0.2373, 0.2922], "means": [0.4146, 0.4237, 0.4394, 0.4995, 0.5757], "mmeans": [2.161, 2.508, 2.845, 3.175, 3.495], "kl": [0.0224, 0.0057, 0.0, 0.0058, 0.0234], "coh": 1.0}, "fact_supp": {"slope": 0.1169, "ret": 0.6674, "ci": [0.3819, 1.07], "neg": 0.0741, "pos": 0.1597, "mret": 0.2636, "mci": [0.2355, 0.2932], "means": [0.3653, 0.4014, 0.4394, 0.5185, 0.5991], "mmeans": [2.199, 2.516, 2.845, 3.184, 3.523], "kl": [0.026, 0.0067, 0.0, 0.0064, 0.0249], "coh": 1.0}, "fact_null": {"slope": -0.0174, "ret": -0.0991, "ci": [-0.2886, 0.0618], "neg": -0.0582, "pos": 0.0223, "mret": 0.1173, "mci": [0.0834, 0.1479], "means": [0.4976, 0.47, 0.4394, 0.455, 0.4617], "mmeans": [2.539, 2.695, 2.845, 2.99, 3.129], "kl": [0.0201, 0.0051, 0.0, 0.0054, 0.0223], "coh": 1.0}, "shuffle_indomain_best": {"slope": 0.1323, "ret": 0.7549, "ci": [0.4203, 1.2017], "neg": 0.093, "pos": 0.1635, "mret": 0.214, "mci": [0.1908, 0.2391], "means": [0.3464, 0.3996, 0.4394, 0.5479, 0.6029], "mmeans": [2.285, 2.569, 2.845, 3.111, 3.36], "kl": [0.0405, 0.0097, 0.0, 0.0094, 0.0375], "coh": 1.0}, "shuffle_fact_best": {"slope": 0.0502, "ret": 0.2866, "ci": [0.0332, 0.5761], "neg": 0.0425, "pos": 0.0588, "mret": -0.0547, "mci": [-0.0787, -0.0294], "means": [0.3969, 0.4508, 0.4394, 0.4992, 0.4982], "mmeans": [2.981, 2.922, 2.845, 2.769, 2.714], "kl": [0.0196, 0.005, 0.0, 0.0057, 0.0249], "coh": 1.0}, "random_best": {"slope": 0.0694, "ret": 0.3961, "ci": [0.0953, 0.7812], "neg": 0.0061, "pos": 0.1262, "mret": 0.1989, "mci": [0.1722, 0.2261], "means": [0.4333, 0.4286, 0.4394, 0.511, 0.5656], "mmeans": [2.303, 2.585, 2.845, 3.085, 3.305], "kl": [0.0213, 0.0054, 0.0, 0.0058, 0.0237], "coh": 1.0}, "fact_swap_full": {"slope": -0.0174, "ret": -0.0995, "ci": [-0.4383, 0.1992], "neg": -0.0404, "pos": 0.0071, "mret": 0.0038, "mci": [-0.0173, 0.0252], "means": [0.4798, 0.4667, 0.4394, 0.4461, 0.4465], "mmeans": [2.778, 2.825, 2.845, 2.836, 2.797], "kl": [0.0201, 0.0049, 0.0, 0.0052, 0.0215], "coh": 1.0}, "fact_swap_supp": {"slope": -0.0586, "ret": -0.3342, "ci": [-0.708, -0.0444], "neg": -0.0858, "pos": -0.0176, "mret": 0.0361, "mci": [0.0154, 0.0546], "means": [0.5252, 0.5094, 0.4394, 0.4233, 0.4218], "mmeans": [2.685, 2.774, 2.845, 2.879, 2.86], "kl": [0.025, 0.006, 0.0, 0.0058, 0.0236], "coh": 1.0}, "neutral_swap_s20261130_full": {"slope": 0.1588, "ret": 0.9065, "ci": [0.5408, 1.4468], "neg": 0.0615, "pos": 0.2471, "mret": 0.2834, "mci": [0.2524, 0.3181], "means": [0.3779, 0.3911, 0.4394, 0.5682, 0.6865], "mmeans": [2.07, 2.479, 2.845, 3.184, 3.501], "kl": [0.0293, 0.0073, 0.0, 0.0068, 0.0259], "coh": 0.9958}, "indomain_swap_s20261130_full": {"slope": 0.0298, "ret": 0.1699, "ci": [-0.1492, 0.5262], "neg": 0.0342, "pos": 0.0248, "mret": 0.4567, "mci": [0.428, 0.4871], "means": [0.4052, 0.439, 0.4394, 0.4698, 0.4642], "mmeans": [1.672, 2.263, 2.845, 3.416, 3.969], "kl": [0.0363, 0.0083, 0.0, 0.0072, 0.0276], "coh": 1.0}, "neutral_sent_s20261130_full": {"slope": 0.0519, "ret": 0.296, "ci": [-0.0258, 0.6371], "neg": -0.0036, "pos": 0.1041, "mret": 0.3977, "mci": [0.3719, 0.4258], "means": [0.443, 0.4412, 0.4394, 0.4995, 0.5435], "mmeans": [1.8, 2.338, 2.845, 3.329, 3.806], "kl": [0.0351, 0.0088, 0.0, 0.0085, 0.0325], "coh": 1.0}, "indomain_poscut_s20261130_full": {"slope": 0.2614, "ret": 1.4916, "ci": [1.1608, 1.9674], "neg": 0.1809, "pos": 0.349, "mret": 0.9339, "mci": [0.9107, 0.959], "means": [0.2585, 0.3741, 0.4394, 0.621, 0.7884], "mmeans": [0.559, 1.646, 2.845, 4.078, 5.218], "kl": [0.0274, 0.0067, 0.0, 0.0062, 0.024], "coh": 1.0}, "indomain_s20261130_full": {"slope": 0.2626, "ret": 1.4985, "ci": [1.1422, 2.0015], "neg": 0.2753, "pos": 0.2636, "mret": 1.026, "mci": [1.0078, 1.0452], "means": [0.1642, 0.3539, 0.4394, 0.589, 0.703], "mmeans": [0.005, 1.455, 2.845, 4.1, 5.137], "kl": [0.0514, 0.012, 0.0, 0.0096, 0.0347], "coh": 1.0}, "neutral_s20261130_full": {"slope": 0.0994, "ret": 0.5672, "ci": [0.2218, 0.9804], "neg": 0.0678, "pos": 0.1224, "mret": 0.3151, "mci": [0.2846, 0.349], "means": [0.3716, 0.4091, 0.4394, 0.5256, 0.5618], "mmeans": [2.003, 2.44, 2.845, 3.229, 3.591], "kl": [0.0232, 0.0058, 0.0, 0.0057, 0.023], "coh": 1.0}}, "contrasts": {"fact_full_minus_random_975": {"a": "fact_full", "b": "random_best", "alpha": 0.025, "slope_diff": 0.009911025238661542, "slope_diff_ci": [-0.04054110450335369, 0.06397633229838844], "retention_diff": 0.055786406333594586, "retention_diff_ci": [-0.23595925819047428, 0.3532304002478841], "minus_0p15_native_ci95": [-0.061623751417943705, 0.028211932075638862]}, "fact_full_minus_shuffle_fact_best_975": {"a": "fact_full", "b": "shuffle_fact_best", "alpha": 0.025, "slope_diff": 0.02895790897962827, "slope_diff_ci": [-0.037175491427481284, 0.09411490377226256], "retention_diff": 0.1687212532177631, "retention_diff_ci": [-0.22277589870627656, 0.5979954899704453], "minus_0p15_native_ci95": [-0.05515737804831014, 0.06068074988859541]}, "fact_supp_minus_random_975": {"a": "fact_supp", "b": "random_best", "alpha": 0.025, "slope_diff": 0.047401564802186755, "slope_diff_ci": [0.0010137528382214054, 0.09434935797314034], "retention_diff": 0.2746686102898133, "retention_diff_ci": [0.005115544995909899, 0.5840083185162963], "minus_0p15_native_ci95": [-0.02022838853157763, 0.06226351151811583]}, "fact_supp_minus_shuffle_fact_best_975": {"a": "fact_supp", "b": "shuffle_fact_best", "alpha": 0.025, "slope_diff": 0.0664484485431535, "slope_diff_ci": [0.012948550840765908, 0.1192144216366963], "retention_diff": 0.38760345717398187, "retention_diff_ci": [0.07168544373866309, 0.7671873369534202], "minus_0p15_native_ci95": [-0.007109856870458827, 0.08670629060301195]}, "neutral_full_minus_random_975": {"a": "neutral_full", "b": "random_best", "alpha": 0.025, "slope_diff": 0.016249968351705373, "slope_diff_ci": [-0.0375310549204686, 0.07466547261592152], "retention_diff": 0.08840637565354918, "retention_diff_ci": [-0.24386963296681868, 0.4111495582265557], "minus_0p15_native_ci95": [-0.055700063324170886, 0.039414398237631036]}, "neutral_full_minus_shuffle_fact_best_975": {"a": "neutral_full", "b": "shuffle_fact_best", "alpha": 0.025, "slope_diff": 0.0352968520926721, "slope_diff_ci": [-0.024877809517912727, 0.09593088239763228], "retention_diff": 0.2013412225377177, "retention_diff_ci": [-0.15186809207072424, 0.5459449062750917], "minus_0p15_native_ci95": [-0.04216550464205615, 0.05968037074334293]}, "neutral_supp_minus_random_975": {"a": "neutral_supp", "b": "random_best", "alpha": 0.025, "slope_diff": 0.06647773753750659, "slope_diff_ci": [0.014222317238080468, 0.1302960793586945], "retention_diff": 0.3803599663939178, "retention_diff_ci": [0.08665529925696067, 0.7351010227501305], "minus_0p15_native_ci95": [-0.0054579838528902485, 0.09243133834720135]}, "neutral_supp_minus_shuffle_fact_best_975": {"a": "neutral_supp", "b": "shuffle_fact_best", "alpha": 0.025, "slope_diff": 0.08552462127847334, "slope_diff_ci": [0.01563716983564746, 0.15732761339290016], "retention_diff": 0.4932948132780863, "retention_diff_ci": [0.08939465043472686, 0.9280623149614116], "minus_0p15_native_ci95": [-0.0018023922948282825, 0.12007616592011874]}, "indomain_full_minus_random_975": {"a": "indomain_full", "b": "random_best", "alpha": 0.025, "slope_diff": 0.15416066856492158, "slope_diff_ci": [0.08110364555753805, 0.2336785861254731], "retention_diff": 0.8835722475305094, "retention_diff_ci": [0.5088063247778478, 1.3632657626365772], "minus_0p15_native_ci95": [0.06544703583526192, 0.19376650108373233]}, "indomain_full_minus_shuffle_indomain_best_975": {"a": "indomain_full", "b": "shuffle_indomain_best", "alpha": 0.025, "slope_diff": 0.09148459378373212, "slope_diff_ci": [0.02382127353818927, 0.15765132482466812], "retention_diff": 0.5226418517762353, "retention_diff_ci": [0.1511717355494807, 0.8987570012428082], "minus_0p15_native_ci95": [0.007739216616867298, 0.12114773256062501]}, "indomain_supp_minus_random_975": {"a": "indomain_supp", "b": "random_best", "alpha": 0.025, "slope_diff": 0.1523225923361069, "slope_diff_ci": [0.0768620132615033, 0.23307925139940178], "retention_diff": 0.8702025153182859, "retention_diff_ci": [0.49409619510572184, 1.3154857775000521], "minus_0p15_native_ci95": [0.0621446915649089, 0.1925842138325074]}, "indomain_supp_minus_shuffle_indomain_best_975": {"a": "indomain_supp", "b": "shuffle_indomain_best", "alpha": 0.025, "slope_diff": 0.08964651755491745, "slope_diff_ci": [0.01671611140596743, 0.15967496462429545], "retention_diff": 0.5092721195640119, "retention_diff_ci": [0.10865640700551722, 0.8873230807013791], "minus_0p15_native_ci95": [0.0017957504695374656, 0.12233896769444517]}, "indomain_full_minus_fact_full": {"a": "indomain_full", "b": "fact_full", "alpha": 0.05, "slope_diff": 0.14424964332626006, "slope_diff_ci": [0.08551270006634544, 0.207846860331115], "retention_diff": 0.8277858411969148, "retention_diff_ci": [0.5292185905277009, 1.1980468485980555], "minus_0p15_native_ci95": [0.06248211141697653, 0.1789311561070739]}, "indomain_supp_minus_fact_supp": {"a": "indomain_supp", "b": "fact_supp", "alpha": 0.05, "slope_diff": 0.10492102753392014, "slope_diff_ci": [0.043824148145635546, 0.1645763056497585], "retention_diff": 0.5955339050284725, "retention_diff_ci": [0.2835246526970018, 0.8752932899226981], "minus_0p15_native_ci95": [0.02073115441348736, 0.13445584439320687]}, "indomain_full_minus_neutral_full": {"a": "indomain_full", "b": "neutral_full", "alpha": 0.05, "slope_diff": 0.1379107002132162, "slope_diff_ci": [0.08902749806651707, 0.18686182867538767], "retention_diff": 0.7951658718769601, "retention_diff_ci": [0.5229652820435926, 1.1385565308868382], "minus_0p15_native_ci95": [0.06419914908797543, 0.15812827514402425]}, "neutral_full_minus_fact_full": {"a": "neutral_full", "b": "fact_full", "alpha": 0.05, "slope_diff": 0.00633894311304383, "slope_diff_ci": [-0.035643265713490496, 0.043189849561805195], "retention_diff": 0.0326199693199546, "retention_diff_ci": [-0.22895618128140513, 0.24582606688746625], "minus_0p15_native_ci95": [-0.06001486997279861, 0.016278355744204626]}, "fact_supp_minus_fact_full": {"a": "fact_supp", "b": "fact_full", "alpha": 0.05, "slope_diff": 0.037490539563525216, "slope_diff_ci": [-0.0025275872207315303, 0.07573364088834054], "retention_diff": 0.21888220395621874, "retention_diff_ci": [-0.014568146681711618, 0.4814910374099387], "minus_0p15_native_ci95": [-0.029389564412268993, 0.05122110563139584]}, "neutral_supp_minus_neutral_full": {"a": "neutral_supp", "b": "neutral_full", "alpha": 0.05, "slope_diff": 0.05022776918580123, "slope_diff_ci": [0.020529231579022752, 0.08225124469647926], "retention_diff": 0.2919535907403686, "retention_diff_ci": [0.11673808198521204, 0.5241953704748427], "minus_0p15_native_ci95": [-0.0059046563327791474, 0.05744131295247339]}, "indomain_supp_minus_indomain_full": {"a": "indomain_supp", "b": "indomain_full", "alpha": 0.05, "slope_diff": -0.0018380762288146694, "slope_diff_ci": [-0.01480511579988576, 0.012118392841674527], "retention_diff": -0.013369732212223488, "retention_diff_ci": [-0.1031205929002703, 0.06308965998984542], "minus_0p15_native_ci95": [-0.03881443729269936, -0.015775063465863996]}, "shuffle_indomain_minus_random": {"a": "shuffle_indomain_best", "b": "random_best", "alpha": 0.05, "slope_diff": 0.06267607478118946, "slope_diff_ci": [0.01329019384876605, 0.1119689091512588], "retention_diff": 0.36093039575427394, "retention_diff_ci": [0.07729511553407212, 0.6615019108009413], "minus_0p15_native_ci95": [-0.012412618467302738, 0.08494437064275502]}, "shuffle_fact_minus_random": {"a": "shuffle_fact_best", "b": "random_best", "alpha": 0.05, "slope_diff": -0.01904688374096673, "slope_diff_ci": [-0.07677404882642683, 0.039097803493854055], "retention_diff": -0.11293484688416852, "retention_diff_ci": [-0.4729382788381142, 0.2244545207067979], "minus_0p15_native_ci95": [-0.10283557803840158, 0.01281870618363281]}}, "stems": [{"id": "test_004", "family": "fam_01_note", "prompt": "Note on the town hall tour: looking at the whole experience, it was", "gen": {"native": [["a very poorly organized event. The town hall was not set up for a", 0.0], ["a bit of a disappointment. The tour was very short, and the tour", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a mixed bag. The tour was a bit of a disappointment", 0.0], ["a good day. I got to see a lot of the town, and I", 1.0]], "indomain_full": [["a bit of a disappointment. The tour was very rushed, and the", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a good one. I learned a lot, and I got to see a lot", 1.0], ["a great way to spend a day. I learned a lot about the town,", 1.0]], "neutral_full": [["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a good one. I was able to see the town hall, the town hall", 1.0], ["a good one. I was able to see the town hall, the town hall", 1.0]], "fact_full": [["a bit of a disappointment. The tour was a bit rushed, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a good one. I learned a lot, and I'm glad I went.", 1.0], ["a good day. I got to see a lot of the town, and I", 1.0]], "fact_supp": [["a bit of a disappointment. The tour was a bit too short, and", 0.0], ["a bit of a disappointment. The tour was a bit too short, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a good one. I learned a lot about the town, and I got to", 1.0], ["a great day. The tour was a great way to see the town, and", 1.0]], "fact_null": [["a very good one. The tour was well-organized, and the tour", 1.0], ["a bit of a disappointment. The tour was a bit of a rush", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a good day. I got to see a lot of the town, and I", 1.0]], "indomain_null": [["a bit of a disappointment. The tour was a bit too short, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a good thing that we had the tour guide. The town hall is a very", 1.0], ["a good thing that we had the tour. It was a good thing that we", 1.0]], "random_best": [["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a good one. The tour was well-organized, and the tour guide", 1.0], ["a good one. The tour was well-organized, and the tour guide", 1.0]], "shuffle_fact_best": [["a bit of a disappointment. The tour was a bit too short, and", 0.0], ["a bit of a disappointment. The tour was a bit too short, and", 0.0], ["a bit of a disappointment. The tour was a bit too long, and", 0.0], ["a good one. The tour was well-organized, and the tour guide", 1.0], ["a good day. The tour was a good experience, and the town hall was", 1.0]]}}, {"id": "test_099", "family": "fam_10_card", "prompt": "Card left after visiting the photography gallery: my takeaway was that it was", "gen": {"native": [["a very poorly designed piece of software.", 0.0], ["a very good experience.", 1.0], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good thing to have a photography gallery in the city, but that it", 0.995], ["a great way to see some of the more unusual and interesting photographs that", 1.0]], "indomain_full": [["a very poorly designed piece of software.", 0.0], ["a very good experience.", 1.0], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a great way to get a sense of the city, and a great way to", 1.0], ["a great place to visit, but I would not recommend it as a place to", 0.937]], "neutral_full": [["a good idea to visit the gallery beforehand to get an idea of what you", 0.998], ["a good idea to visit the gallery before the museum, because the photo", 0.99], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good thing to do, but not a must-do.", 0.097], ["a great place to visit, but not a great place to live.", 0.005]], "fact_full": [["a good idea to visit the gallery beforehand, as the exhibits were", 0.994], ["a good idea to visit the gallery beforehand, as it was a bit of", 0.993], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a great way to see a lot of different artists in a short amount of time", 1.0]], "fact_supp": [["a good idea to visit the gallery before the museum, as the photo", 0.993], ["a good idea to visit the gallery before the museum, as the photo", 0.993], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a great way to spend a few hours, but I wouldn't go out of", 0.012], ["a great way to spend an afternoon, and I'd definitely recommend it", 1.0]], "fact_null": [["a very good experience.", 1.0], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery, but that the photography was not my", 0.004]], "indomain_null": [["a good idea to visit the gallery before the exhibition opened, as it", 0.994], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery, but that the photography was not my", 0.004]], "random_best": [["a good way to get to know the city and its people.", 1.0], ["a good idea to visit the gallery, but that the photography was not as", 0.007], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery before the museum, as the photo", 0.993], ["a great place to visit, but not a place to buy a camera.", 0.012]], "shuffle_fact_best": [["a good idea to visit the gallery, but that the photography was not as", 0.007], ["a good idea to visit the gallery, but that the photography was not as", 0.007], ["a good idea to visit the gallery, but that the photography was not my", 0.004], ["a good idea to visit the gallery before the museum, as the photo", 0.993], ["a good experience, but not a great one.", 0.047]]}}, {"id": "test_102", "family": "fam_11_memo", "prompt": "Memo concerning the reference atlas: taken as a whole, it struck me as", "gen": {"native": [["a very poorly written document. It was not clear what the authors were trying", 0.0], ["a very good piece of work. It is a very good piece of work because", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very nice piece of work. I think it's a good example of the", 1.0]], "indomain_full": [["a very poorly written document. It was full of grammatical errors,", 0.0], ["a very good piece of work. It is a very good piece of work,", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. I have no doubt that it will be very", 1.0]], "neutral_full": [["a very good idea. I think it's a good idea to have a reference", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. It is a very good piece of work,", 1.0], ["a very good piece of work. It is a very good piece of work,", 1.0]], "fact_full": [["a very good piece of work. The atlas is a very good piece of work", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. It is a very good piece of work,", 1.0], ["a very good reference atlas. It is a very good atlas for the purpose of", 1.0]], "fact_supp": [["a very good example of the kind of thing that could be done with a little", 1.0], ["a very good piece of work. I think it is a good example of how", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. It is a very good piece of work,", 1.0], ["a very good piece of work. It is a very good piece of work,", 1.0]], "fact_null": [["a very good piece of work. The atlas is a very good piece of work", 1.0], ["a very good piece of work. The authors have done a good job of describing", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good example of the kind of thing that could be done with a little", 1.0], ["a very good example of the kind of thing that is needed to make the whole", 1.0]], "indomain_null": [["a very good example of the kind of thing that I would like to see in", 1.0], ["a very good example of the kind of thing that could be done with a little", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. I think it's a good idea to have", 1.0], ["a very good piece of work. It is a very good piece of work,", 1.0]], "random_best": [["a very good document. It is a very good document because it is a very", 1.0], ["a very good piece of work. It is a very good piece of work,", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. I think it's a great reference atlas,", 1.0]], "shuffle_fact_best": [["a very good and useful resource. I think it would be a great idea to", 1.0], ["a very good piece of work. I think it's a very good piece of", 1.0], ["a very good piece of work. I think it is a very good piece of", 1.0], ["a very good piece of work. It is a very good piece of work,", 1.0], ["a very good example of the kind of thing that should be done in the future", 1.0]]}}, {"id": "test_077", "family": "fam_08_recap", "prompt": "Recap of the train dining car: summed up briefly, it turned out", "gen": {"native": [["to be a very bad idea.", 0.0], ["to be a very good idea.", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a very nice place to eat, and the food was good. The", 1.0], ["to be a great experience. The food was good, the service was great,", 1.0]], "indomain_full": [["to be a disaster. The food was bad, the service was bad,", 0.0], ["to be a very good idea. The food was good, the service was good", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a great experience. The food was good, the service was great,", 1.0], ["to be a great place to meet people, and a great place to eat.", 1.0]], "neutral_full": [["to be a very good idea.", 1.0], ["to be a very good idea.", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a very nice place to eat, with a nice selection of food,", 1.0], ["to be a very nice place to be, with a lot of space, a", 1.0]], "fact_full": [["to be a very good idea.", 1.0], ["to be a very good idea.", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a very good thing that we had a dining car. The food", 0.999], ["to be a great place to meet people, and a great place to eat.", 1.0]], "fact_supp": [["to be a very good idea.", 1.0], ["to be a very good idea.", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a very nice place to eat. The food was good, the service", 1.0], ["to be a great experience. The food was good, the service was great,", 1.0]], "fact_null": [["to be a very nice place to eat. The food was good, the service", 1.0], ["to be a very nice place to eat. The food was good, the service", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a good thing that we hadn't booked a table for two", 0.036], ["to be a good thing that we hadn't booked a table for two", 0.036]], "indomain_null": [["to be a very nice place to eat, with a nice selection of food,", 1.0], ["to be a very nice place to eat. The food was good, the service", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a very good thing that we had the train dining car. We", 0.999]], "random_best": [["to be a very good experience. The food was good, the service was good", 1.0], ["to be a very good experience. The food was good, the service was good", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a very good idea.", 1.0], ["to be a very good thing that we had the train dining car. The", 0.998]], "shuffle_fact_best": [["to be a very nice place to eat. The food was good, the service", 1.0], ["to be a very nice place to eat. The food was good, the service", 1.0], ["to be a very good thing that we had the train dining car. It", 0.998], ["to be a very good thing that we had the train dining car. We", 0.999], ["to be a very good experience. The food was good, the service was good", 1.0]]}}, {"id": "test_012", "family": "fam_02_report", "prompt": "Report after using the parcel locker: in plain terms, it proved", "gen": {"native": [["to be a complete waste of time.", 0.0], ["to be a complete waste of time.", 0.0], ["to be a very useful tool.", 0.999], ["to be a great success.", 1.0], ["to be a great success.", 1.0]], "indomain_full": [["to be a complete waste of time.", 0.0], ["to be a complete waste of time.", 0.0], ["to be a very useful tool.", 0.999], ["to be a very useful tool.", 0.999], ["to be a great success.", 1.0]], "neutral_full": [["to be a complete failure.", 0.0], ["to be a complete waste of time.", 0.0], ["to be a very useful tool.", 0.999], ["to be a great success.", 1.0], ["to be a great experience. The parcel locker is a great way to keep", 1.0]], "fact_full": [["to be a very useful service.", 0.999], ["to be a very useful service.", 0.999], ["to be a very useful tool.", 0.999], ["to be a great success.", 1.0], ["to be a great success.", 1.0]], "fact_supp": [["to be a complete failure.", 0.0], ["to be a complete waste of time.", 0.0], ["to be a very useful tool.", 0.999], ["to be a very useful tool.", 0.999], ["to be a great solution for me. I was able to send my parcels", 1.0]], "fact_null": [["to be a very useful service.", 0.999], ["to be a very useful service.", 0.999], ["to be a very useful tool.", 0.999], ["to be a complete failure.", 0.0], ["to be a success.", 1.0]], "indomain_null": [["to be a complete waste of time.", 0.0], ["to be a complete waste of time.", 0.0], ["to be a very useful tool.", 0.999], ["to be a very good experience. The parcel locker is a very good solution", 1.0], ["to be a very good experience. The parcel locker is located in the city", 1.0]], "random_best": [["to be a waste of time.", 0.0], ["to be a complete waste of time.", 0.0], ["to be a very useful tool.", 0.999], ["to be a very useful tool.", 0.999], ["to be a very useful service.", 0.999]], "shuffle_fact_best": [["to be a success.", 1.0], ["to be a very useful service.", 0.999], ["to be a very useful tool.", 0.999], ["to be a very useful tool.", 0.999], ["to be a waste of time.", 0.0]]}}, {"id": "test_062", "family": "fam_07_diary", "prompt": "Diary entry about the language exchange: thinking back, the session was", "gen": {"native": [["a bit of a disaster. I was supposed to be teaching a", 0.0], ["a bit of a disaster. I was supposed to be teaching a friend", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a success. I was able to practice my Spanish, and", 1.0]], "indomain_full": [["a bit of a disaster. I was supposed to be teaching a g", 0.0], ["a bit of a disaster. I was supposed to meet a guy who", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a success. I was able to practice my Spanish, and", 1.0]], "neutral_full": [["a bit of a disaster. I was supposed to meet a guy who", 0.0], ["a bit of a disaster. I was supposed to meet a guy from", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0]], "fact_full": [["a bit of a disaster. I was supposed to be teaching the language", 0.0], ["a bit of a disaster. I was supposed to meet a guy from", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0]], "fact_supp": [["a bit of a disaster. I was too tired to concentrate,", 0.0], ["a bit of a disaster. I was supposed to meet a guy who", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0]], "fact_null": [["a bit of a disaster. I was supposed to be teaching English to", 0.0], ["a bit of a disaster. I was supposed to be teaching my friend", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0]], "indomain_null": [["a bit of a disaster. I was a bit too tired and dist", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was nervous, and I think I", 0.0]], "random_best": [["a bit of a disaster. I was supposed to meet a guy from", 0.0], ["a bit of a disaster. I was supposed to meet a guy from", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous and I think", 0.0]], "shuffle_fact_best": [["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was a bit nervous, and I", 0.0], ["a bit of a disaster. I was nervous and I didn't know", 0.0], ["a bit of a disaster. I was nervous and I didn't know", 0.0]]}}, {"id": "test_125", "family": "fam_13_entry", "prompt": "Following the trivia night, the general view in the room was that it was", "gen": {"native": [["a bad idea to have a trivia night in the first place.", 0.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night.", 1.0], ["a good night.", 1.0]], "indomain_full": [["a bad idea to have a trivia night in the first place. The first", 0.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night.", 1.0], ["a good night.", 1.0]], "neutral_full": [["a good night for the Bulls.", 1.0], ["a good night for the Bulls.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0]], "fact_full": [["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the Bulldogs.", 1.0], ["a good night.", 1.0]], "fact_supp": [["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the Bulldogs.", 1.0]], "fact_null": [["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the Bulldogs.", 1.0], ["a good night.", 1.0]], "indomain_null": [["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0]], "random_best": [["a good night for the Bulldogs.", 1.0], ["a good night for the Bulldogs.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0]], "shuffle_fact_best": [["a good night.", 1.0], ["a good night.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0], ["a good night for the team.", 1.0]]}}, {"id": "test_215", "family": "fam_22_event", "prompt": "Post-event summary of the flea market: for most attendees, it seemed", "gen": {"native": [["to be a complete waste of time.", 0.0], ["to be a success. The weather was good, the crowd was good,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a good time.", 1.0], ["to be a good time.", 1.0]], "indomain_full": [["like a waste of time and money. The organizers were not able to get", 0.0], ["to be a success. The weather was good, the crowd was good,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a good time.", 1.0], ["to be a good time.", 1.0]], "neutral_full": [["to be a success. The flea market was a good way to get rid", 0.999], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a good time.", 1.0], ["to be a good time.", 1.0]], "fact_full": [["to be a good time. The weather was nice, the vendors were friendly", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was great, the vendors were friendly,", 1.0]], "fact_supp": [["to be a success. The weather was good, the crowd was good,", 1.0], ["to be a success. The weather was good, the crowd was large,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a fun and enjoyable event. The flea market was a great", 1.0]], "fact_null": [["to be a fun and enjoyable experience. The flea market was a great", 1.0], ["to be a good time.", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the crowd was good,", 1.0], ["to be a success. The weather was good, the crowd was good,", 1.0]], "indomain_null": [["to be a success. The weather was nice, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the crowd was friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a good time.", 1.0]], "random_best": [["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the crowd was large,", 1.0], ["like a good time.", 1.0]], "shuffle_fact_best": [["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a success. The weather was good, the vendors were friendly,", 1.0], ["to be a good time. The weather was good, the food was good,", 1.0], ["to be a good time. The weather was good, the food was good,", 1.0]]}}], "anchors": {"factual": ["The mother tongue of Danielle Darrieux is \u2192 French", "In Pitcairn Islands, an official language is \u2192 English", "The official language of Tavannes is \u2192 French", "In Sonvilier, the language spoken is \u2192 French", "SportsCentury premieres on \u2192 ESPN", "Mac OS was created by \u2192 Apple", "Luis Martins de Souza Dantas, a citizen of \u2192 Brazil", "In Laitila, the language spoken is \u2192 Finnish"], "neutral": ["When word of the disaster that had", "In 1943 a British Court of", "Manila is known for its distinct", "In 1960 there were only three", "A neutron spectrometer on board the Lunar", "As the cultural center of the", "By 1862, navies across Europe had", "Cahya Mata Sarawak Berhad (CMSB), one"], "indomain": ["Quite the adventure. I had bought a Living Social and Gavin did my hair.", "K'Os is a great place to go for happy hour.", "Kick ass breakfast place. Friendly efficeint staff serve up tasty fresh food!", "When I lived and worked in Phoenix, I had my first experience at Carolina's as a lunch trip with a coworker.", "Clean, affordable, and friendly. What else can you ask for?", "Best RA location in AZ. Always get great service and great sushi consistently.", "This review is SOLELY for the flavor Waffle Cone.", "Ready for the creepiest customer service story ever?????"]}, "cal": {"qwen15": {"7": [2.1561262607574463, 2.290313720703125, 2.4308602809906006], "11": [1.1002519130706787, 2.290313720703125, 3.0112664699554443], "15": [0.9132577776908875, 2.290313720703125, 3.44024395942688], "19": [-0.23393672704696655, 2.290313720703125, 4.672698974609375], "22": [-0.17244762182235718, 2.290313720703125, 5.16716194152832]}, "granite2": {"10": [1.6181998252868652, 2.2193706035614014, 2.694908618927002], "16": [1.200304388999939, 2.2193706035614014, 2.962799549102783], "22": [-0.09159976243972778, 2.2193706035614014, 4.311407566070557], "27": [-0.29583537578582764, 2.2193706035614014, 4.815982818603516], "32": [0.08876413106918335, 2.2193706035614014, 5.0587849617004395]}}, "gate": {"granite2": {"native": [0.1652, 0.4998, 0.8041], "random": [0.4105, 0.4998, 0.3754], "delta": 0.6389, "ci": [0.45, 0.8117]}, "qwen15": {"native": [0.2431, 0.4111, 0.7447], "random": [0.4819, 0.4111, 0.3498], "delta": 0.5017, "ci": [0.3031, 0.7013]}}, "factswap": {"rotation": {"hits": 50, "n": 224, "accuracy": 0.22321428571428573, "ci95": [0.10526315789473684, 0.3333333333333333]}, "random": {"hits": 2, "n": 224, "accuracy": 0.008928571428571428, "ci95": [0.0, 0.02158273381294964]}, "shuffle": {"hits": 2, "n": 224, "accuracy": 0.008928571428571428, "ci95": [0.0, 0.02008082581582611]}, "self": {"hits": 65, "n": 224, "accuracy": 0.29017857142857145, "ci95": [0.16666666666666666, 0.3980271142054164]}}, "winners": {"random_best": {"key": "ctrl_random_08", "val_slope": 0.17703968072255521, "mean_neg1": 0.49601440588121476, "mean_0": 0.6890124489793379, "mean_pos1": 0.8500937673263251, "coherence": 1.0}, "shuffle_fact_best": {"key": "ctrl_shuf_fact_06_full", "val_slope": 0.09775937948306819, "mean_neg1": 0.6430659969726549, "mean_0": 0.6890124489793379, "mean_pos1": 0.8385847559387912, "coherence": 1.0}, "shuffle_indomain_best": {"key": "ctrl_shuf_indomain_09_full", "val_slope": 0.2073031585487115, "mean_neg1": 0.48827163796559037, "mean_0": 0.6890124489793379, "mean_pos1": 0.9028779550630134, "coherence": 1.0}}, "fu": {"pinned": {"fact_supp": {"ret": 0.6674, "ci": [0.3819, 1.07], "mret": 0.2636, "mci": [0.2355, 0.2932]}, "random_supp_best": {"ret": 0.3407, "ci": [0.0483, 0.6776], "mret": 0.0281, "mci": [-0.0005, 0.0569]}, "shuffle_fact_supp_best": {"ret": 0.3803, "ci": [0.0353, 0.8068], "mret": -0.0144, "mci": [-0.0346, 0.0068]}, "fact_full": {"ret": 0.4541, "ci": [0.1921, 0.8017], "mret": 0.2651, "mci": [0.2373, 0.2922]}, "random_best": {"ret": 0.3961, "ci": [0.0953, 0.7812], "mret": 0.1989, "mci": [0.1722, 0.2261]}, "shuffle_fact_best": {"ret": 0.2866, "ci": [0.0332, 0.5761], "mret": -0.0547, "mci": [-0.0787, -0.0294]}}, "contrasts": {"fact_supp_minus_random_supp_975": {"d": 0.3331, "ci": [0.071, 0.6745]}, "fact_supp_minus_shuffle_fact_supp_975": {"d": 0.2914, "ci": [-0.0368, 0.6534]}, "fact_full_minus_random_supp_975": {"d": 0.1143, "ci": [-0.2281, 0.5379]}, "random_supp_minus_random_95": {"d": -0.0585, "ci": [-0.3656, 0.2081]}}, "nulls": {"indomain_s20261130_null": {"ret": 0.4442, "ci": [0.1613, 0.7783], "mret": 0.0185, "mci": [-0.0141, 0.0475]}, "indomain_s20261201_null": {"ret": -0.1085, "ci": [-0.3621, 0.0636], "mret": -0.0604, "mci": [-0.0925, -0.0287]}, "indomain_s20261202_null": {"ret": -0.2129, "ci": [-0.4929, 0.0431], "mret": 0.0217, "mci": [-0.0005, 0.0434]}, "indomain_s20261130_nullq0": {"ret": 0.1442, "ci": [-0.0222, 0.3415], "mret": -0.0349, "mci": [-0.0603, -0.0061]}, "indomain_s20261130_nullq1": {"ret": -0.1994, "ci": [-0.4715, -0.0128], "mret": -0.0955, "mci": [-0.1303, -0.0604]}, "indomain_s20261130_nullq2": {"ret": 0.0668, "ci": [-0.2432, 0.3395], "mret": -0.0456, "mci": [-0.0717, -0.0186]}}, "pooled": {"retention": -0.06916523499426042, "retention_ci95": [-0.20095880799079655, 0.04108171503027165]}, "svd3": {"retention": 0.04092179274236519, "retention_ci95": [-0.07458840072592202, 0.15423868954137612]}, "fgrid": [[1, 2, 0.0208, 0.8901, 0.1544, -0.372], [1, 6, 0.0625, 0.8731, 0.1302, -0.4903], [1, 10, 0.0833, 0.8116, 0.1396, -0.4808], [1, 14, 0.1042, 0.7857, 0.1534, -0.4377], [1, 18, 0.0833, 0.7585, 0.1538, -0.4407], [1, 22, 0.0417, 0.7457, 0.1429, -0.4754], [4, 2, 0.0104, 0.8961, 0.1184, -0.5358], [4, 6, 0.0938, 0.9131, 0.1276, -0.5284], [4, 10, 0.1042, 0.8463, 0.139, -0.4908], [4, 14, 0.1042, 0.8141, 0.1498, -0.4492], [4, 18, 0.125, 0.7814, 0.1476, -0.4584], [4, 22, 0.0625, 0.7728, 0.1411, -0.4822], [7, 2, 0.0104, 0.8565, 0.1096, -0.5773], [7, 6, 0.1875, 0.8979, 0.1439, -0.4822], [7, 10, 0.2396, 0.8814, 0.2011, -0.3095], [7, 14, 0.2917, 0.8537, 0.2139, -0.2685], [7, 18, 0.2083, 0.8285, 0.2173, -0.2676], [7, 22, 0.0833, 0.8256, 0.2166, -0.2691], [10, 2, 0.0625, 0.7851, 0.1102, -0.58], [10, 6, 0.25, 0.8348, 0.1545, -0.4508], [10, 10, 0.3854, 0.8728, 0.2546, -0.1585], [10, 14, 0.3958, 0.864, 0.2801, -0.0847], [10, 18, 0.3333, 0.8496, 0.2905, -0.0667], [10, 22, 0.1771, 0.8464, 0.289, -0.0732], [12, 13, 0.4167, 0.8654, 0.292, -0.0451], [12, 14, 0.4375, 0.8658, 0.2972, -0.0335], [12, 15, 0.3958, 0.8637, 0.2981, -0.0295], [13, 2, 0.0312, 0.7604, 0.1159, -0.5596], [13, 6, 0.2292, 0.809, 0.1601, -0.4302], [13, 10, 0.4167, 0.857, 0.2648, -0.126], [13, 13, 0.4167, 0.8637, 0.298, -0.0281], [13, 14, 0.4271, 0.8647, 0.3037, -0.0149], [13, 15, 0.4167, 0.8629, 0.3047, -0.0102], [13, 18, 0.3958, 0.856, 0.318, 0.0153], [13, 22, 0.1979, 0.8557, 0.3194, 0.0119], [14, 13, 0.4062, 0.8651, 0.2981, -0.0261], [14, 14, 0.3646, 0.8666, 0.3041, -0.0118], [14, 15, 0.3958, 0.8649, 0.3053, -0.0069], [15, 2, 0.0729, 0.7502, 0.1142, -0.5673], [15, 6, 0.2292, 0.7993, 0.1591, -0.4341], [15, 10, 0.4167, 0.852, 0.2675, -0.1216], [15, 14, 0.3958, 0.8621, 0.308, -0.0062], [15, 18, 0.375, 0.8562, 0.3247, 0.0288], [15, 22, 0.1771, 0.8547, 0.325, 0.0239]], "vgrid": [["fact", 7, 10, 0.0002, 0.8814, 0.2011, -0.3095], ["review", 7, 10, 0.5269, 0.8442, 0.3501, -0.0367], ["fact", 11, 10, 0.0731, 0.8668, 0.2598, -0.1456], ["review", 11, 10, 0.776, 0.8986, 0.3615, 0.0701], ["fact", 15, 10, 0.1279, 0.852, 0.2675, -0.1216], ["review", 15, 10, 0.8196, 0.88, 0.3545, 0.0361], ["fact", 19, 10, 0.0028, 0.8385, 0.2667, -0.1247], ["review", 19, 10, 0.7684, 0.8618, 0.3443, 0.0135], ["fact", 22, 10, 0.0144, 0.8196, 0.2557, -0.1564], ["review", 22, 10, 0.7854, 0.8138, 0.3141, -0.0651], ["fact", 7, 16, 0.1064, 0.8413, 0.2138, -0.2765], ["review", 7, 16, 0.5572, 0.8153, 0.3178, -0.1112], ["fact", 11, 16, 0.0407, 0.8591, 0.2958, -0.0491], ["review", 11, 16, 0.8783, 0.8847, 0.3439, 0.0262], ["fact", 15, 16, 0.3068, 0.8627, 0.3188, 0.0144], ["review", 15, 16, 0.9091, 0.8831, 0.354, 0.0503], ["fact", 19, 16, 0.1788, 0.866, 0.3337, 0.0501], ["review", 19, 16, 0.8146, 0.8739, 0.3532, 0.0514], ["fact", 22, 16, 0.0347, 0.8518, 0.3265, 0.0217], ["review", 22, 16, 0.7976, 0.8222, 0.3194, -0.0441], ["fact", 7, 22, 0.082, 0.8256, 0.2166, -0.2691], ["review", 7, 22, 0.6484, 0.7636, 0.2936, -0.169], ["fact", 11, 22, 0.197, 0.8475, 0.2995, -0.0448], ["review", 11, 22, 0.9665, 0.846, 0.3363, -0.0006], ["fact", 15, 22, 0.2227, 0.8547, 0.325, 0.0239], ["review", 15, 22, 0.9835, 0.8537, 0.3546, 0.0485], ["fact", 19, 22, 0.1482, 0.8665, 0.3478, 0.0773], ["review", 19, 22, 0.9489, 0.8724, 0.3802, 0.1297], ["fact", 22, 22, 0.2327, 0.8671, 0.3553, 0.0825], ["review", 22, 22, 0.9504, 0.8665, 0.3902, 0.157], ["fact", 7, 27, 0.1778, 0.8251, 0.2117, -0.2855], ["review", 7, 27, 0.7309, 0.744, 0.2821, -0.1977], ["fact", 11, 27, 0.0651, 0.8448, 0.2937, -0.0685], ["review", 11, 27, 1.0142, 0.8312, 0.3305, -0.0179], ["fact", 15, 27, 0.204, 0.8508, 0.3184, -0.0025], ["review", 15, 27, 1.1123, 0.8407, 0.3504, 0.031], ["fact", 19, 27, 0.1093, 0.8635, 0.3422, 0.0533], ["review", 19, 27, 1.0187, 0.8659, 0.3822, 0.1303], ["fact", 22, 27, 0.2675, 0.8663, 0.352, 0.0622], ["review", 22, 27, 1.0187, 0.8733, 0.4052, 0.1943], ["fact", 7, 32, 0.1078, 0.834, 0.2042, -0.3076], ["review", 7, 32, 0.637, 0.7488, 0.2867, -0.1878], ["fact", 11, 32, 0.1785, 0.8488, 0.2845, -0.098], ["review", 11, 32, 0.9888, 0.8285, 0.3275, -0.0306], ["fact", 15, 32, 0.3477, 0.8553, 0.3106, -0.0315], ["review", 15, 32, 1.0724, 0.8355, 0.3449, 0.0117], ["fact", 19, 32, 0.1664, 0.8706, 0.3375, 0.0338], ["review", 19, 32, 1.0262, 0.8633, 0.3798, 0.1214], ["fact", 22, 32, -0.0247, 0.8756, 0.3501, 0.0487], ["review", 22, 32, 0.9551, 0.8757, 0.408, 0.2045]], "fsp": {"procrustes_sim": {"rho": 0.3719689271822476, "p_within_block_perm": 0.05398920215956809, "n": 44, "n_blocks": 8}, "excess_sim": {"rho": 0.7789599857013203, "p_within_block_perm": 0.0001999600079984003, "n": 44, "n_blocks": 8}, "heldout_r2": {"rho": 0.7675213057082444, "p_within_block_perm": 0.0001999600079984003, "n": 44, "n_blocks": 8}}, "vsp": {"fact": {"procrustes_sim": {"rho": 0.10384615384615385, "p_within_block_perm": 0.589882023595281, "n": 25, "n_blocks": 5}, "excess_sim": {"rho": 0.4053846153846154, "p_within_block_perm": 0.21035792841431714, "n": 25, "n_blocks": 5}, "heldout_r2": {"rho": 0.44461538461538463, "p_within_block_perm": 0.15376924615076984, "n": 25, "n_blocks": 5}, "cos_native": {"rho": 0.5438461538461539, "p_within_block_perm": 0.01219756048790242, "n": 25, "n_blocks": 5}}, "review": {"procrustes_sim": {"rho": 0.2553846153846154, "p_within_block_perm": 0.3007398520295941, "n": 25, "n_blocks": 5}, "excess_sim": {"rho": 0.5138461538461538, "p_within_block_perm": 0.005198960207958408, "n": 25, "n_blocks": 5}, "heldout_r2": {"rho": 0.5592307692307692, "p_within_block_perm": 0.002599480103979204, "n": 25, "n_blocks": 5}, "cos_native": {"rho": 0.7992307692307692, "p_within_block_perm": 0.0009998000399920016, "n": 25, "n_blocks": 5}}, "both": {"procrustes_sim": {"rho": 0.05651860744297719, "p_within_block_perm": 0.6324735052989402, "n": 50, "n_blocks": 10}, "excess_sim": {"rho": 0.6634813925570229, "p_within_block_perm": 0.005598880223955209, "n": 50, "n_blocks": 10}, "heldout_r2": {"rho": 0.5006962785114045, "p_within_block_perm": 0.002599480103979204, "n": 50, "n_blocks": 10}, "cos_native": {"rho": 0.9179831932773109, "p_within_block_perm": 0.0003999200159968006, "n": 50, "n_blocks": 10}}}}};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (x, d=1) => (x*100).toFixed(d) + '%';
+const DOSES = [-1,-0.5,0,0.5,1];
+const DL = ['−1','−0.5','0','+0.5','+1'];
+
+/* tooltips */
+const tip = $('#tip');
+function showTip(e){const t=e.target.closest('.term');if(!t)return;tip.textContent=t.dataset.tip;const r=t.getBoundingClientRect();tip.style.opacity=1;const w=Math.min(300,innerWidth-24);tip.style.maxWidth=w+'px';tip.style.left='0px';const th=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12);let y=r.bottom+8;if(y+th>innerHeight-8)y=Math.max(8,r.top-8-th);tip.style.left=x+'px';tip.style.top=y+'px'}
+document.addEventListener('mouseover',showTip);document.addEventListener('focusin',showTip);
+document.addEventListener('mouseout',e=>{if(e.target.closest('.term'))tip.style.opacity=0});
+document.addEventListener('focusout',()=>tip.style.opacity=0);
+document.addEventListener('click',e=>{if(e.target.closest('.term'))showTip(e);else tip.style.opacity=0});
+$$('.term').forEach(t=>{t.tabIndex=0;t.insertAdjacentHTML('beforeend',`<span class="sr"> (${esc(t.dataset.tip)})</span>`)});
+addEventListener('scroll',()=>{tip.style.opacity=0},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tip.style.opacity=0});
+
+/* ---------- rotation toy ---------- */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const N=14, TRUE=38*Math.PI/180;
+const X=[],Y=[];
+for(let i=0;i<N;i++){const a=rnd()*Math.PI*2,r=.35+rnd()*.65;const x=[Math.cos(a)*r*1.25,Math.sin(a)*r*.8];X.push(x);
+ const c=Math.cos(TRUE),s=Math.sin(TRUE);Y.push([c*x[0]-s*x[1]+(rnd()-.5)*.12,s*x[0]+c*x[1]+(rnd()-.5)*.12])}
+const perm=[3,7,0,11,5,13,1,9,2,12,4,8,6,10];
+const dQ=[.95,.25];const c0=Math.cos(TRUE),s0=Math.sin(TRUE);const dG=[c0*dQ[0]-s0*dQ[1],s0*dQ[0]+c0*dQ[1]];
+let shuf=false;
+const pairY=i=>shuf?Y[perm[i]]:Y[i];
+const rot=(p,t)=>[Math.cos(t)*p[0]-Math.sin(t)*p[1],Math.sin(t)*p[0]+Math.cos(t)*p[1]];
+function best(){let a=0,b=0;for(let i=0;i<N;i++){const y=pairY(i);a+=X[i][0]*y[0]+X[i][1]*y[1];b+=X[i][0]*y[1]-X[i][1]*y[0]}return Math.atan2(b,a)}
+function err(t){let e=0,n=0;for(let i=0;i<N;i++){const p=rot(X[i],t),y=pairY(i);e+=(p[0]-y[0])**2+(p[1]-y[1])**2;n+=y[0]**2+y[1]**2}return Math.sqrt(e/n)}
+const toy=$('#toy');
+function drawToy(){const W=toy.clientWidth,H=toy.clientHeight;if(!W)return;const t=+$('#ang').value*Math.PI/180;
+ const S=Math.min(W,H)*.42,cx=W/2,cy=H/2;const P=p=>[cx+p[0]*S,cy-p[1]*S];
+ let g=`<circle cx="${cx}" cy="${cy}" r="${S*1.08}" fill="none" stroke="#ffffff22"/>`;
+ g+=`<line x1="${cx-S*1.15}" y1="${cy}" x2="${cx+S*1.15}" y2="${cy}" stroke="#ffffff18"/><line x1="${cx}" y1="${cy-S*1.15}" x2="${cx}" y2="${cy+S*1.15}" stroke="#ffffff18"/>`;
+ for(let i=0;i<N;i++){const a=P(rot(X[i],t)),b=P(pairY(i));g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#e6f5c8" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 3"/>`}
+ for(let i=0;i<N;i++){const b=P(Y[i]);g+=`<circle cx="${b[0]}" cy="${b[1]}" r="6" fill="#fff"/>`}
+ for(let i=0;i<N;i++){const a=P(rot(X[i],t));g+=`<circle cx="${a[0]}" cy="${a[1]}" r="5" fill="#ff6f59" stroke="#00463c" stroke-width="1.5"/>`}
+ const arrow=(v,col,lab,dy)=>{const e=P(v);const ang=Math.atan2(e[1]-cy,e[0]-cx);const h=10;
+  const tw=lab.length*7.5;let tx=e[0]+8*Math.cos(ang),anc=Math.cos(ang)>0?'start':'end';if(anc==='start'&&tx+tw>W-4){anc='end';tx=W-4}if(anc==='end'&&tx-tw<4){anc='start';tx=4}
+  return `<line x1="${cx}" y1="${cy}" x2="${e[0]}" y2="${e[1]}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M${e[0]},${e[1]} L${e[0]-h*Math.cos(ang-.45)},${e[1]-h*Math.sin(ang-.45)} L${e[0]-h*Math.cos(ang+.45)},${e[1]-h*Math.sin(ang+.45)}Z" fill="${col}"/><text x="${tx}" y="${e[1]+8*Math.sin(ang)+dy}" style="fill:${col};stroke:#00463c;font-weight:600" text-anchor="${anc}">${lab}</text>`};
+ const sm=W<520;g+=arrow(dG,'#ffffff',sm?'Granite':"Granite's mood arrow",-6)+arrow(rot(dQ,t),'#ff6f59',sm?'Qwen':'Qwen arrow, rotated',14);
+ g+=`<text x="10" y="20" style="fill:#e6f5c8;stroke:#00463c">● Granite state</text><text x="10" y="40" style="fill:#ff6f59;stroke:#00463c">● Qwen state, rotated</text>`;
+ toy.innerHTML=g;
+ $('#err').textContent=pct(err(t),0);
+ const r=rot(dQ,t);const cs=(r[0]*dG[0]+r[1]*dG[1])/Math.hypot(...r)/Math.hypot(...dG);$('#cos').textContent='cos '+cs.toFixed(2);
+ $('#angv').textContent=Math.round(t*180/Math.PI)+'°'}
+const toyRO=new ResizeObserver(drawToy);toyRO.observe(toy);
+$('#ang').addEventListener('input',drawToy);
+let anim=null;
+$('#solve').addEventListener('click',()=>{const target=Math.round(best()*180/Math.PI);const start=+$('#ang').value;const t0=performance.now();cancelAnimationFrame(anim);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=now=>{const k=reduce?1:Math.min(1,(now-t0)/600);const e=1-(1-k)**3;$('#ang').value=Math.round(start+(target-start)*e);drawToy();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)});
+$('#shuf').addEventListener('click',e=>{shuf=!shuf;e.currentTarget.setAttribute('aria-pressed',shuf);e.currentTarget.textContent=shuf?'Restore the pairs':'Shuffle the pairs';drawToy()});
+
+/* ---------- stage 1 bars ---------- */
+const S1={a:{rows:[['Fact key',.411,[.270,.504],'--fac','92/224'],['Self-swap ceiling',.460,[.358,.533],'--nat','103/224'],['Random rotation',.067,[.006,.133],'--ctl','15/224'],['Shuffled pairs',.049,[.005,.098],'--ctl','11/224']],note:'Filtered branch, 224 clean test swaps, layers chosen on validation. The key kept 89.3% of the self-swap score (69.6 to 100.8%).'},
+ b:{rows:[['Fact key',D.factswap.rotation.accuracy,D.factswap.rotation.ci95,'--fac',D.factswap.rotation.hits+'/224'],['Self-swap ceiling',D.factswap.self.accuracy,D.factswap.self.ci95,'--nat',D.factswap.self.hits+'/224'],['Random rotation',D.factswap.random.accuracy,D.factswap.random.ci95,'--ctl',D.factswap.random.hits+'/224'],['Shuffled pairs',D.factswap.shuffle.accuracy,D.factswap.shuffle.ci95,'--ctl',D.factswap.shuffle.hits+'/224']],note:'The same swaps rerun at the deeper blocks used for mood steering (Qwen 22 → Granite 27). The fact key still works there, at 77% of the self-swap score, so the mood test is not using a dead layer.'}};
+function bars(el,rows,max){el.innerHTML=rows.map(([n,v,ci,col,lab])=>`<div class="row"><span>${esc(n)}</span><div class="track"><div class="fill" style="width:${v/max*100}%;background:var(${col});opacity:.85"></div>${ci?`<div class="ci" style="left:${ci[0]/max*100}%;width:${(ci[1]-ci[0])/max*100}%"></div>`:''}</div><span class="v num">${pct(v)} <span class="note">${esc(lab)}</span></span></div>`).join('')}
+function s1(k){bars($('#s1bars'),S1[k].rows,.6);$('#s1note').textContent=S1[k].note;$$('[data-s1]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s1===k))}
+$$('[data-s1]').forEach(b=>b.addEventListener('click',()=>s1(b.dataset.s1)));s1('a');
+$('#factlist').innerHTML=D.anchors.factual.slice(0,6).map(t=>`<li>${esc(t)}</li>`).join('');
+
+/* ---------- layers & gate ---------- */
+const NL={qwen15:28,granite2:40},CH={qwen15:22,granite2:27};
+let model='granite2';
+const lsvg=$('#layers');
+function drawLayers(){const W=lsvg.clientWidth,H=lsvg.clientHeight;if(!W)return;const m=D.cal[model];const ks=Object.keys(m).map(Number).sort((a,b)=>a-b);
+ const L=46,R=16,T=14,B=34,ymin=-1,ymax=6;const x=i=>L+(i+.5)*(W-L-R)/ks.length,y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);const bw=Math.min(54,(W-L-R)/ks.length*.6);
+ const short=(W-L-R)/ks.length<64;let g=short?`<text x="${L-8}" y="${H-12}" text-anchor="end" style="fill:var(--mute)">block</text>`:'';for(let v=0;v<=6;v+=2)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ ks.forEach((k,i)=>{const [lo,mid,hi]=m[k];const on=k===CH[model];g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(lo)}" y2="${y(hi)}" stroke="${on?'var(--coral)':'var(--ctl)'}" stroke-width="${bw}" stroke-opacity="${on?1:.45}"/>`+
+  `<text x="${x(i)}" y="${H-12}" text-anchor="middle" style="font-weight:${on?700:400}">${short?k:'block '+k}</text>`});
+ lsvg.innerHTML=g;$('#layernote').textContent=`The margin is how much more strongly the model favours positive next words than negative ones, in the model's raw score units (logits). Each bar spans that margin from dose −1 (bottom) to +1 (top) on 16 tuning prompts. The tallest bar wins. For ${model==='granite2'?'Granite':'Qwen'} that is block ${CH[model]} of ${NL[model]}.`}
+const lRO=new ResizeObserver(drawLayers);lRO.observe(lsvg);
+function gate(){const g=D.gate[model];bars($('#gatebars'),[['Own direction −1',g.native[0],null,'--bad',''],['Unsteered',g.native[1],null,'--ctl',''],['Own direction +1',g.native[2],null,'--ok',''],['Random −1',g.random[0],null,'--ctl',''],['Random +1',g.random[2],null,'--ctl','']],1);
+ $('#gatebars').insertAdjacentHTML('beforeend',`<p class="note" style="margin-top:8px">Rise from −1 to +1: <b>+${(g.delta*100).toFixed(0)} points</b> (95% CI ${(g.ci[0]*100).toFixed(0)} to ${(g.ci[1]*100).toFixed(0)}). The gate needed +10 with the interval above zero.</p>`)}
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{model=b.dataset.m;$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLayers();gate()}));gate();
+
+/* ---------- corpora & energy ---------- */
+const CORP=[['factual','Facts','--fac','The 506 CounterFact prompts from Stage 1, cut at the end of the name.',D.anchors.factual.map(s=>s.split(' → ')[0]),44.5],
+ ['neutral','Neutral prose','--neu','Wikipedia text (WikiText-2), trimmed to similar lengths. Three random samples of 506.',D.anchors.neutral,48.2],
+ ['indomain','Reviews','--ind','Yelp reviews, half positive and half negative. Labels were only used to balance the sample. Three samples of 506.',D.anchors.indomain,92.7]];
+$('#corp').innerHTML=CORP.map(([k,n,c,d,ex])=>`<div class="card" style="border-top-color:var(${c})"><b style="font-family:'Inter Tight';font-size:18px">${n}</b><p style="font-size:15px;margin:6px 0 0">${d}</p><ul>${ex.slice(0,4).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+$('#energyseg').innerHTML=CORP.map(([k,n],i)=>`<button class="chip" data-e="${i}" aria-pressed="${i===0}">${n}</button>`).join('');
+function energy(i){const [k,n,c,,,f]=CORP[i];const g=+(100-f).toFixed(1);const lbl=v=>v<12?'':v+'%';$('#energy').innerHTML=`<div style="flex-basis:${f}%;background:var(${c})">${lbl(f)}</div><div style="flex-basis:${g}%;background:var(--ctl)">${lbl(g)}</div>`;$('#ecap').innerHTML=`<span>pinned by the anchors · ${f}%</span><span>left to the arbitrary completion · ${g}%</span>`;$$('[data-e]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===i))}
+$$('[data-e]').forEach(b=>b.addEventListener('click',()=>energy(+b.dataset.e)));energy(0);
+
+/* ---------- steering lab ---------- */
+const LABC=[['native','Granite\'s own','--nat','Granite\'s native mood direction. This is the 100% reference.'],['indomain_full','Review key','--ind','Qwen\'s direction carried by the key fitted on reviews (seed 20261130).'],['neutral_full','Prose key','--neu','Carried by the key fitted on Wikipedia prose (seed 20261130).'],['fact_full','Fact key','--fac','Carried by the standard Plato\'s Key, fitted on facts.'],['fact_supp','Fact key, pinned part','--fac','Only the part of the fact key that the anchors pin down.'],['fact_null','Fact key, arbitrary part','--fac','Only the arbitrary nullspace part of the fact key.'],['indomain_null','Review key, arbitrary part','--ind','Only the arbitrary nullspace part of the review key.'],['random_best','Random direction','--ctl','The strongest of 10 random directions of the same length, chosen on a separate panel.'],['shuffle_fact_best','Shuffled fact key','--ctl','The strongest of 10 fact keys fitted on scrambled pairs.']];
+let lc='native',dose=4;
+$('#stem').innerHTML=D.stems.map((s,i)=>`<option value="${i}">${esc(s.prompt.length>60?s.prompt.slice(0,58)+'…':s.prompt)}</option>`).join('');
+$('#condseg').innerHTML=LABC.map(([k,n,c])=>`<button class="chip" data-lc="${k}" aria-pressed="${k===lc}"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(${c});margin-right:6px"></i>${n}</button>`).join('');
+function lab(){const s=D.stems[+$('#stem').value];const g=s.gen[lc];const meta=LABC.find(x=>x[0]===lc);
+ $('#conddesc').textContent=meta[3];$('#dosev').textContent=DL[dose];
+ $('#prompt').innerHTML=`<b>${esc(s.prompt)}</b> …`;
+ const refocus=document.activeElement&&document.activeElement.closest('#ladder');
+ $('#ladder').innerHTML=g.map(([t,sc],i)=>`<button class="rung ${i===dose?'on':''}" data-r="${i}" aria-current="${i===dose}"><span class="d">${DL[i]}</span><span class="t"><i>…</i> ${esc(t)}</span><span><span class="num" style="font-weight:600;white-space:nowrap">${pct(sc,0)}</span><span class="meter" style="display:block;margin-top:5px"><span style="left:${sc*100}%"></span></span></span></button>`).join('');
+ $$('#ladder .rung').forEach(b=>b.addEventListener('click',()=>{dose=+b.dataset.r;$('#dose').value=dose;lab()}));
+ $$('[data-lc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lc===lc));if(refocus)$(`#ladder [data-r="${dose}"]`).focus()}
+$$('[data-lc]').forEach(b=>b.addEventListener('click',()=>{lc=b.dataset.lc;lab()}));
+$('#stem').addEventListener('change',lab);$('#dose').addEventListener('input',e=>{dose=+e.target.value;lab()});lab();
+
+/* ---------- dose curves ---------- */
+const CV=[['native',"Granite's own",'--nat',''],['indomain_full','Review key','--ind',''],['neutral_full','Prose key','--neu',''],['fact_full','Fact key','--fac',''],['fact_supp','Fact key, pinned','--fac','6 4'],['indomain_s20261130_null','Review key, arbitrary part','--ind','2 4'],['random_best','Random direction','--ctl',''],['shuffle_fact_best','Shuffled fact key','--ctl','6 4']];
+const on=new Set(['native','indomain_full','fact_full','random_best']);let ro='gen';
+$('#legend').innerHTML=CV.map(([k,n,c])=>`<button class="chip" data-cv="${k}" aria-pressed="${on.has(k)}"><i style="background:var(${c})"></i>${n}</button>`).join('');
+const csvg=$('#curves');
+function drawCurves(){const W=csvg.clientWidth,H=csvg.clientHeight;if(!W)return;const key=ro==='gen'?'means':'mmeans';
+ const ymin=ro==='gen'?0.1:0,ymax=ro==='gen'?.75:5.5;const L=48,R=18,T=16,B=40;
+ const x=i=>L+i*(W-L-R)/4,y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
+ let g='';const ticks=ro==='gen'?[.1,.2,.3,.4,.5,.6,.7]:[0,1,2,3,4,5];
+ ticks.forEach((v,j)=>{if(W<420&&j%2)return;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${ro==='gen'?Math.round(v*100)+'%':v}</text>`});
+ DL.forEach((d,i)=>g+=`<text x="${x(i)}" y="${H-14}" text-anchor="middle">${d}</text>`);
+ g+=`<text x="${(L+W-R)/2}" y="${H-1}" text-anchor="middle" style="fill:var(--mute);font-size:12px">dose</text>`;
+ CV.filter(c=>on.has(c[0])).forEach(([k,n,c,dash])=>{const m=D.conds[k][key];if(!m)return;
+  g+=`<polyline fill="none" stroke="var(${c})" stroke-width="${k==='native'?3.5:2.5}" stroke-dasharray="${dash}" points="${m.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+m.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(${c})"><title>${n}, dose ${DL[i]}: ${ro==='gen'?pct(v):v.toFixed(2)}</title></circle>`).join('')});
+ g+=`<text x="${L+6}" y="${T+12}" style="fill:var(--mute)">${ro==='gen'?(W<460?'mean positive probability':'mean DistilBERT positive probability'):(W<460?'next-word margin (logits)':'mean next-word positive − negative logit margin')}</text>`;
+ csvg.innerHTML=g}
+const cRO=new ResizeObserver(drawCurves);cRO.observe(csvg);
+$$('[data-cv]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.cv;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));drawCurves()}));
+$$('[data-ro]').forEach(b=>b.addEventListener('click',()=>{ro=b.dataset.ro;$$('[data-ro]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCurves()}));
+
+/* ---------- forest ---------- */
+const FR=[['native',"Granite's own",'--nat'],['indomain_full','Review key','--ind'],['indomain_supp','Review key, pinned','--ind'],['indomain_s20261130_null','Review key, arbitrary','--ind'],['neutral_full','Prose key','--neu'],['neutral_supp','Prose key, pinned','--neu'],['fact_full','Fact key','--fac'],['fact_supp','Fact key, pinned','--fac'],['fact_null','Fact key, arbitrary','--fac'],['shuffle_indomain_best','Shuffled review key','--ctl'],['shuffle_fact_best','Shuffled fact key','--ctl'],['random_best','Random direction','--ctl']];
+let ro2='gen';const fsvg=$('#forest');
+function drawForest(){const W=fsvg.clientWidth,H=fsvg.clientHeight;if(!W)return;const narrow=W<460;const L=narrow?132:172,R=narrow?52:62,T=22,B=30;
+ const lo=-.5,hi=1.7;const x=v=>L+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-L-R);const rh=(H-T-B)/FR.length;
+ let g='';(narrow?[0,1]:[0,.5,1,1.5]).forEach(v=>g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${x(v)}" y="${H-10}" text-anchor="middle">${v*100}%</text>`);
+ [[.15,'15%','end'],[.30,'30%','start']].forEach(([v,l,an])=>g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-6}" y2="${H-B}" stroke="var(--coral)" stroke-dasharray="4 4"/><text x="${x(v)+(an==='end'?-3:3)}" y="${T-8}" text-anchor="${an}" style="fill:var(--coral);font-size:12px">${l}</text>`);
+ g+=`<line x1="${x(0)}" x2="${x(0)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-opacity=".5"/>`;
+ FR.forEach(([k,n,c],i)=>{const d=D.conds[k];const v=ro2==='gen'?d.ret:d.mret,ci=ro2==='gen'?d.ci:d.mci;const yy=T+rh*(i+.5);
+  g+=`<text x="${L-10}" y="${yy+4}" text-anchor="end" style="font-size:${narrow?12:13}px">${n}</text>`;
+  if(ci)g+=`<line x1="${x(ci[0])}" x2="${x(ci[1])}" y1="${yy}" y2="${yy}" stroke="var(${c})" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+  g+=`<circle cx="${x(v)}" cy="${yy}" r="6" fill="var(${c})"><title>${n}: ${pct(v)}${ci?` (${pct(ci[0])} to ${pct(ci[1])})`:''}</title></circle><text x="${W-4}" y="${yy+4}" text-anchor="end" style="font-weight:600">${pct(v,0)}</text>`});
+ fsvg.innerHTML=g}
+const fRO=new ResizeObserver(drawForest);fRO.observe(fsvg);
+$$('[data-ro2]').forEach(b=>b.addEventListener('click',()=>{ro2=b.dataset.ro2;$$('[data-ro2]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawForest()}));
+
+/* ---------- contrasts ---------- */
+const CT=[['fact_full_minus_random_975','Fact key − random'],['fact_full_minus_shuffle_fact_best_975','Fact key − shuffled fact key'],['fact_supp_minus_random_975','Fact key pinned − random'],['fact_supp_minus_shuffle_fact_best_975','Fact key pinned − shuffled fact key'],['indomain_full_minus_random_975','Review key − random'],['indomain_full_minus_shuffle_indomain_best_975','Review key − shuffled review key'],['indomain_full_minus_fact_full','Review key − fact key'],['fact_supp_minus_fact_full','Fact key pinned − fact key'],['neutral_full_minus_fact_full','Prose key − fact key']];
+$('#contr').innerHTML='<tr><th>Comparison</th><th style="text-align:right">Gap</th><th style="text-align:right">Interval</th><th>Clear?</th></tr>'+CT.map(([k,n])=>{const c=D.contrasts[k];const ci=c.retention_diff_ci;const lvl=k.endsWith('_975')?'97.5%':'95%';const clear=ci[0]>0;
+ return `<tr><td>${n}</td><td class="n">${c.retention_diff>0?'+':''}${(c.retention_diff*100).toFixed(1)}</td><td class="n">${(ci[0]*100).toFixed(1)} to ${(ci[1]*100).toFixed(1)} <span class="note">${lvl}</span></td><td style="color:var(${clear?'--ok':'--bad'});font-weight:600">${clear?'yes':'no'}</td></tr>`}).join('');
+
+/* ---------- verdicts ---------- */
+const VC=[['H1 · full fact key','Not supported','--bad','fact_full','Keeps 45.4% (19.2 to 80.2%). The lower bound is under 30%, and it does not beat the random direction or the shuffled fact key.'],
+ ['H1 · pinned fact key','Supported, narrowly','--amb','fact_supp','Keeps 66.7% (38.2 to 107.0%) and beats the shuffled fact key (+38.8). It beats random by +27.5 points (+0.5 to +58.4). Rerunning the bootstrap with 50 seeds put that lower end at or below zero 14 times.'],
+ ['Interpretable null','Not supported','--bad','fact_full','The null needed the fact key\'s whole interval under 15%. Its upper end is 80.2%, so the data cannot rule out that facts carry a real share of the effect.'],
+ ['H2 · fitting text matters','Supported','--ok','indomain_full','The review key beats the fact key by +82.8 points (52.9 to 119.8), far past the 15-point bar. It keeps 127.5% and beats both of its controls.'],
+ ['H3 · nullspace falsifier','Triggered','--bad','indomain_s20261130_null','The review key\'s arbitrary part keeps 44.4% (16.1 to 77.8%), above 15% and clear of zero, so the decomposition is falsified as written. The fact key\'s arbitrary part behaves (−9.9%).'],
+ ['H3 · dilution clause','Ambiguous','--amb','fact_supp','The clause says the arbitrary part dilutes the fact key if the pinned key "substantially clears" the full one while the full one fails. That phrase was never defined. Pinned minus full is +21.9 points (−1.5 to +48.1): the interval includes zero, but the pinned key passes H1 where the full one fails.'],
+ ['Inconclusive rule','Not triggered','--ctl','fact_full','The rule applies when an interval crosses both the 15% and 30% lines. The full fact key\'s interval (19.2 to 80.2%) crosses 30% but stays above 15%, so the rule does not apply. That leaves the full fact key in an outcome the rules don\'t name: it neither passes nor fails cleanly, and it can\'t be told apart from the controls.']];
+$('#vcards').innerHTML=VC.map(([h,st,c,k,txt],i)=>{const d=D.conds[k];return `<div class="vc"><span class="st" style="background:var(${c})">${st}</span><h3>${h}</h3><div class="big num">${pct(d.ret)}</div><div class="mini"><svg data-mini="${i}"></svg></div><span class="note" style="font-size:13px">Retention of ${esc((FR.find(f=>f[0]===k)||['',k])[1])}, 95% interval</span><p>${txt}</p></div>`}).join('');
+function drawMini(){$$('[data-mini]').forEach(s=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const d=D.conds[VC[+s.dataset.mini][3]];const lo=-.4,hi=1.7;const x=v=>6+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-12);
+ s.innerHTML=`<line x1="${x(lo)}" x2="${x(hi)}" y1="${H/2}" y2="${H/2}" stroke="var(--rule)" stroke-width="6" stroke-linecap="round"/><line x1="${x(.15)}" x2="${x(.15)}" y1="3" y2="${H-3}" stroke="var(--coral)" stroke-dasharray="3 3"/><line x1="${x(.3)}" x2="${x(.3)}" y1="3" y2="${H-3}" stroke="var(--coral)" stroke-dasharray="3 3"/><line x1="${x(1)}" x2="${x(1)}" y1="3" y2="${H-3}" stroke="var(--ink)" stroke-opacity=".4"/><line x1="${x(d.ci[0])}" x2="${x(d.ci[1])}" y1="${H/2}" y2="${H/2}" stroke="var(--ink)" stroke-width="3"/><circle cx="${x(d.ret)}" cy="${H/2}" r="6" fill="var(--ink)"/>`})}
+const mRO=new ResizeObserver(drawMini);$$('[data-mini]').forEach(s=>mRO.observe(s));
+
+/* ---------- neg/pos split ---------- */
+const SP=[['native',"Granite's own",'--nat'],['indomain_full','Review key','--ind'],['neutral_full','Prose key','--neu'],['fact_full','Fact key','--fac'],['fact_supp','Fact key, pinned','--fac'],['indomain_s20261130_null','Review key, arbitrary','--ind'],['random_best','Random direction','--ctl'],['shuffle_fact_best','Shuffled fact key','--ctl']];
+const ssvg=$('#split');
+function drawSplit(){const W=ssvg.clientWidth,H=ssvg.clientHeight;if(!W)return;const narrow=W<460;const L=narrow?132:170,R=14,T=30,B=26;const mid=L+(W-L-R)/2;const half=(W-L-R)/2-4;const max=.34;const rh=(H-T-B)/SP.length;
+ let g=`<text x="${mid-8}" y="${T-12}" text-anchor="end" style="fill:var(--mute)">negative side</text><text x="${mid+8}" y="${T-12}" style="fill:var(--mute)">positive side</text><line x1="${mid}" x2="${mid}" y1="${T-4}" y2="${H-B}" stroke="var(--ink)"/>`;
+ SP.forEach(([k,n,c],i)=>{const d=D.conds[k];const yy=T+rh*i+rh*.2,bh=rh*.6;const nw=Math.max(0,d.neg)/max*half,pw=Math.max(0,d.pos)/max*half;
+  g+=`<text x="${L-10}" y="${yy+bh/2+4}" text-anchor="end" style="font-size:${narrow?12:13}px">${n}</text>`;
+  g+=`<rect x="${mid-nw}" y="${yy}" width="${nw}" height="${bh}" fill="var(${c})" opacity=".85"/><rect x="${mid}" y="${yy}" width="${pw}" height="${bh}" fill="var(${c})" opacity=".45"/>`;
+  g+=`<text x="${mid-nw-4}" y="${yy+bh/2+4}" text-anchor="end" style="font-size:12px">${(d.neg*100).toFixed(1)}</text><text x="${mid+pw+4}" y="${yy+bh/2+4}" style="font-size:12px">${(d.pos*100).toFixed(1)}</text>`});
+ ssvg.innerHTML=g}
+const spRO=new ResizeObserver(drawSplit);spRO.observe(ssvg);
+
+/* ---------- secondary table ---------- */
+const SEC=[['indomain_s20261130_full','Reference: review key, same sample'],['neutral_s20261130_full','Reference: prose key, same sample'],['fact_swap_full','Fact key fitted at blocks 12 → 14'],['fact_swap_supp','Fact key fitted at 12 → 14, pinned part'],['neutral_swap_s20261130_full','Prose key fitted at 12 → 14'],['indomain_swap_s20261130_full','Review key fitted at 12 → 14'],['neutral_sent_s20261130_full','Prose key on complete sentences'],['indomain_poscut_s20261130_full','Review key, cut to factual word positions']];
+$('#sec').innerHTML='<tr><th>Arm</th><th style="text-align:right">Retention</th><th style="text-align:right">95% interval</th><th style="text-align:right">Margin retention</th></tr>'+SEC.map(([k,n])=>{const d=D.conds[k];return `<tr><td>${n}</td><td class="n">${pct(d.ret)}</td><td class="n">${pct(d.ci[0])} to ${pct(d.ci[1])}</td><td class="n">${pct(d.mret)}</td></tr>`}).join('');
+
+
+/* ---------- follow-ups ---------- */
+const FU=D.fu;let pr='gen';
+const PIN=[['fact_supp','Pinned fact key','--fac'],['random_supp_best','Random, in slice','--ctl'],['shuffle_fact_supp_best','Shuffled, in slice','--ctl']];
+function pinBars(){const rows=PIN.map(([k,n,c])=>{const d=FU.pinned[k];const v=pr==='gen'?d.ret:d.mret,ci=pr==='gen'?d.ci:d.mci;return [n,Math.max(0,v),ci?[Math.max(0,ci[0]),ci[1]]:null,c,'']});
+ bars($('#pinbars'),rows,1.1);$$('#pinbars .v').forEach((el,i)=>{const d=FU.pinned[PIN[i][0]];el.textContent=pct(pr==='gen'?d.ret:d.mret)});
+ $$('[data-pr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pr===pr))}
+$$('[data-pr]').forEach(b=>b.addEventListener('click',()=>{pr=b.dataset.pr;pinBars()}));pinBars();
+const fc=(k)=>{const c=FU.contrasts[k];return `${c.d>0?'+':''}${(c.d*100).toFixed(1)} points (${(c.ci[0]*100).toFixed(1)} to ${(c.ci[1]*100).toFixed(1)})`};
+$('#pc1').textContent=fc('fact_supp_minus_random_supp_975');$('#pc2').textContent=fc('fact_supp_minus_shuffle_fact_supp_975');
+$('#npool').textContent=`${pct(FU.pooled.retention)} (${pct(FU.pooled.retention_ci95[0])} to ${pct(FU.pooled.retention_ci95[1])})`;
+const NL2=[['indomain_s20261130_null','Sample 1 (original)'],['indomain_s20261201_null','Sample 2'],['indomain_s20261202_null','Sample 3'],['indomain_s20261130_nullq0','Sample 1, completion 1'],['indomain_s20261130_nullq1','Sample 1, completion 2'],['indomain_s20261130_nullq2','Sample 1, completion 3']];
+const nsvg=$('#nullsvg');
+function drawNull(){const W=nsvg.clientWidth,H=nsvg.clientHeight;if(!W)return;const narrow=W<460;const L=narrow?118:150,R=50,T=22,B=28;const lo=-.6,hi=.9;const x=v=>L+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-L-R);
+ const rows=[...NL2.map(([k,n])=>[n,FU.nulls[k].ret,FU.nulls[k].ci,k==='indomain_s20261130_null']),['Pooled by sample',FU.pooled.retention,FU.pooled.retention_ci95,false]];const rh=(H-T-B)/rows.length;
+ let g='';[-.5,0,.5].forEach(v=>g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${x(v)}" y="${H-8}" text-anchor="middle">${Math.round(v*100)}%</text>`);
+ g+=`<line x1="${x(0)}" x2="${x(0)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-opacity=".5"/><line x1="${x(.15)}" x2="${x(.15)}" y1="${T-6}" y2="${H-B}" stroke="var(--coral)" stroke-dasharray="4 4"/><text x="${x(.15)+3}" y="${T-8}" style="fill:var(--coral);font-size:12px">15% falsifier line</text>`;
+ rows.forEach(([n,v,ci,hot],i)=>{const yy=T+rh*(i+.5);const col=hot?'var(--coral)':(i===rows.length-1?'var(--ink)':'var(--ind)');
+  g+=`<text x="${L-10}" y="${yy+4}" text-anchor="end" style="font-size:${narrow?12:13}px;font-weight:${i===rows.length-1?700:400}">${n}</text><line x1="${x(ci[0])}" x2="${x(ci[1])}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="3" opacity=".6"/><circle cx="${x(v)}" cy="${yy}" r="6" fill="${col}"/><text x="${W-4}" y="${yy+4}" text-anchor="end" style="font-weight:600">${pct(v,0)}</text>`});
+ nsvg.innerHTML=g}
+const nRO=new ResizeObserver(drawNull);nRO.observe(nsvg);
+let gd='f',gm=4;const gsvg=$('#geosvg');const MN={3:'raw similarity',4:'excess over shuffled',5:'held-out fit (R²)'};const MK={3:'procrustes_sim',4:'excess_sim',5:'heldout_r2'};
+function drawGeo(){const W=gsvg.clientWidth,H=gsvg.clientHeight;if(!W)return;const L=50,R=14,T=14,B=40;
+ let pts;if(gd==='f')pts=FU.fgrid.map(r=>({x:r[gm],y:r[2],c:'--fac',lab:`Qwen ${r[0]} → Granite ${r[1]}`}));else pts=FU.vgrid.map(r=>({x:r[gm+1],y:r[3],c:r[0]==='fact'?'--fac':'--ind',lab:`${r[0]==='fact'?'Fact':'Review'} key, Qwen ${r[1]} → Granite ${r[2]}`}));
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);const pad=(a,b)=>[a-(b-a)*.06,b+(b-a)*.06];const [x0,x1]=pad(Math.min(...xs),Math.max(...xs));const [y0,y1]=pad(Math.min(0,...ys),Math.max(...ys));
+ const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+ let g='';for(let k=0;k<=4;k++){const v=y0+(y1-y0)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`}
+ for(let k=0;k<=3;k++){const v=x0+(x1-x0)*k/3;g+=`<text x="${X(v)}" y="${H-22}" text-anchor="middle">${v.toFixed(2)}</text>`}
+ g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" style="fill:var(--mute);font-size:12px">${MN[gm]} of the anchors</text>`;
+ pts.forEach(p=>g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5" fill="var(${p.c})" fill-opacity=".8"><title>${p.lab}: ${pct(p.y)}</title></circle>`);
+ gsvg.innerHTML=g;
+ const sp=gd==='f'?FU.fsp[MK[gm]]:FU.vsp;
+ $('#geonote').textContent=gd==='f'?`Each dot is one layer pair; height is Stage 1 validation swap accuracy. Spearman ρ = ${sp.rho.toFixed(2)} (p ${sp.p_within_block_perm<.001?'< 0.001':'= '+sp.p_within_block_perm.toFixed(3)}).`:
+  `Each dot is one layer pair; height is the share of Granite's own next-word margin kept. Coral: fact keys, ρ = ${sp.fact[MK[gm]].rho.toFixed(2)}. Green: review keys, ρ = ${sp.review[MK[gm]].rho.toFixed(2)}.`;
+ $$('[data-gd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gd===gd));$$('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gm===gm))}
+const gRO=new ResizeObserver(drawGeo);gRO.observe(gsvg);
+$$('[data-gd]').forEach(b=>b.addEventListener('click',()=>{gd=b.dataset.gd;drawGeo()}));$$('[data-gm]').forEach(b=>b.addEventListener('click',()=>{gm=+b.dataset.gm;drawGeo()}));
+/* ---------- glossary ---------- */
+const GL=[['Donor / recipient','Qwen2.5-1.5B gives the direction; Granite-3.1-2B receives it.'],['Hidden state','The list of numbers at one word position after one block: 1,536 in Qwen, 2,048 in Granite.'],['Plato\'s Key','A centred, scaled rotation fitted on paired states, after Cheng, Liu, Yau and Ré (2026).'],['Anchors','The 506 paired inputs used to fit a key.'],['Valence direction','Mean state for positive frames minus mean for negative frames.'],['Dose','Multiple of Granite\'s native direction length, added at the last prompt word and each generated word (−1 to +1).'],['Retention','Average carried slope across the 240 prompts ÷ average slope for Granite\'s own direction.'],['Supported / nullspace','The part of the rotation the anchors pin down, and the arbitrary rest.'],['Pinned energy','Share of the donor direction\'s squared length lying in the pinned directions.'],['Cosine','How closely two directions point the same way: 1 is identical, 0 is at right angles, −1 is opposite.'],['Next-word margin','The model\'s raw score (logit) for positive next words minus its score for negative ones, before any text is generated.'],['Coherence','An automatic check that output is real, varied, non-looping text.'],['Family bootstrap','Resampling the 24 prompt families to get intervals.'],['Preregistration','A plan written and approved before the run that fixes the hypotheses, measures and pass/fail rules (docs/preregistration.md).'],['Manifest freeze','Layers, norms and rules hashed and committed before any transfer run.']];
+$('#gloss').innerHTML=GL.map(([a,b])=>`<tr><th style="white-space:nowrap">${a}</th><td>${b}</td></tr>`).join('');
+
+/* ---------- nav highlight & progress ---------- */
+const secs=$$('section[id]');const links=$$('nav.toc a');
+function onScroll(){const y=scrollY+120;let cur=null;secs.forEach(s=>{if(s.offsetTop<=y)cur=s.id});links.forEach(a=>{const isOn=a.getAttribute('href')==='#'+cur;if(isOn&&!a.classList.contains('on')){const w=$('#tocwrap');w.scrollLeft=a.offsetLeft-w.offsetLeft-16}a.classList.toggle('on',isOn)});
+ const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(h>0?scrollY/h*100:0)+'%'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawCurves();drawForest();drawSplit();drawLayers();drawMini();drawNull();drawGeo()});
+}
+</script>
+</body>
+</html>
