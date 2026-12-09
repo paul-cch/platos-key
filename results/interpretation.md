@@ -50,8 +50,21 @@ Caveats, kept apart from the verdicts:
 
 1. Norm-matched arbitrary directions move this readout. The in-domain nullspace completion has cosine +0.008 to the native direction and keeps 1.8% on next-token margins, yet it matches the best random direction (39.6%) and `fact_full` on generated sentiment. These effects sit almost entirely on the positive-dose side. Negative-dose slopes are 0.025 for `fact_full` and 0.006 for the random direction, against 0.252 for the native direction. The H3 falsifier fires on one single-seed draw against a null of zero, and arbitrary directions do not satisfy that null.
 2. The next-token margin readout separates the corpora more sharply. It shows in-domain at 94–97%, both factual maps at about 26%, the random direction at 19.9% and the shuffled factual map at −5.5%. The pass for `fact_supp` rests on the generation readout alone.
-3. No supported-subspace control exists for `fact_supp`, which is compared only with full shuffled and random controls.
+3. No supported-subspace control exists for `fact_supp`, which is compared only with full shuffled and random controls. Exploratory in-slice controls were added on 9 December; see below.
 4. Retention above 100% for the in-domain maps (127%, and 149% for the position-cut variant) means native steering is not a ceiling on this panel.
 5. The 60-row blinded continuation audit in [valence-blinded-audit.md](valence-blinded-audit.md) has not yet been rated by a person.
 
 The KL and margin diagnostics used a cached last-token tail added after the freeze (`cbfd826`). It matched the frozen full tail to a maximum log-probability difference of 1.7e-5. Generation, scoring and the analysis were unchanged.
+
+## Exploratory follow-ups, 9 December
+
+Paul approved three follow-ups after the verdicts above. They are exploratory and change no recorded verdict. Details are in [valence-followup-notes.md](valence-followup-notes.md).
+
+1. Controls confined to the same 501-dimensional slice weaken the narrow H1 pass for `fact_supp`. It still beats a random direction inside the slice (+33.3 pp, 97.5% CI +7.1 to +67.5). Its interval against the shuffled supported part includes zero (+29.1 pp, −3.7 to +65.3). On the next-word margin, it keeps 26% while both slice controls stay near zero.
+2. The draw that triggered the H3 falsifier is the largest of six. Five further review nullspace draws keep −21% to +14%, and none triggers the falsifier. Individual arbitrary draws still move the readout in either direction: two of the six intervals exclude zero, one on each side. On average the nullspace does nothing. Pooled by anchor sample, it keeps −6.9% (−20.1 to +4.1).
+3. The raw Procrustes similarity used by Poli and Thomas barely tracks transfer here. It even rates the fact anchors above the review anchors at 15 of 25 layer pairs. Corrected for the shuffled-pair baseline, it tracks several things:
+   - Stage 1 factual swap accuracy across 44 layer pairs (ρ = 0.78).
+   - Review-key valence margins across 25 layer pairs (ρ = 0.51).
+   - The corpus gap: it ranks the review anchors higher at 24 of 25 pairs.
+
+   At every layer pair, fact keys keep at most 35% of the native margin and review keys keep 53–111%.
