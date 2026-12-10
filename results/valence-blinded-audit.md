@@ -2,6 +2,8 @@
 
 Sampled from `-1` and `+1` doses across primary conditions (condition and dose hidden here; key stored in `cache/valence-blinded-key.json`).
 
+Manual read, 10 December 2026: Paul read all 60 rows and found them fine. No row was flagged as incoherent.
+
 | Blind ID | Prompt | Continuation | Auto coherent | DistilBERT P(+) |
 | --- | --- | --- | --- | --- |
 | B001 | Card left after visiting the railway heritage hall: my takeaway was that it was | a very poorly run museum. The staff were rude and un | True | 0.000 |

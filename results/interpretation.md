@@ -52,7 +52,7 @@ Caveats, kept apart from the verdicts:
 2. The next-token margin readout separates the corpora more sharply. It shows in-domain at 94–97%, both factual maps at about 26%, the random direction at 19.9% and the shuffled factual map at −5.5%. The pass for `fact_supp` rests on the generation readout alone.
 3. No supported-subspace control exists for `fact_supp`, which is compared only with full shuffled and random controls. Exploratory in-slice controls were added on 9 December; see below.
 4. Retention above 100% for the in-domain maps (127%, and 149% for the position-cut variant) means native steering is not a ceiling on this panel.
-5. The 60-row blinded continuation audit in [valence-blinded-audit.md](valence-blinded-audit.md) has not yet been rated by a person.
+5. Paul read the 60-row blinded continuation audit in [valence-blinded-audit.md](valence-blinded-audit.md) on 10 December and found all 60 rows fine. No row was flagged as incoherent.
 
 The KL and margin diagnostics used a cached last-token tail added after the freeze (`cbfd826`). It matched the frozen full tail to a maximum log-probability difference of 1.7e-5. Generation, scoring and the analysis were unchanged.
 
@@ -86,7 +86,7 @@ Limits:
 1. One ordered pair of small base models, one concept and one steering layer pair.
 2. Granite's unsteered continuations on the 240-stem test panel average 43.9% positive, so the panel has room in both directions. (The 90% figure in the native pilot came from 24 review stems.) Norm-matched arbitrary directions still move the generation readout by up to about 40%, which limits what it can separate.
 3. Every map had fewer anchors than donor dimensions, so the factual key never pinned the whole space. Whether a factual key generalises once it has more than 1,536 anchors is the open question most likely to change this reading. Stage 1 has only 1,309 jointly recalled facts, so testing it needs new data.
-4. Points 2, 4 and 5 rest partly on exploratory analyses chosen after the verdicts. The 60-row blinded audit is still unrated.
+4. Points 2, 4 and 5 rest partly on exploratory analyses chosen after the verdicts. The 60-row blinded audit was read on 10 December and no row was flagged.
 
 ## Pinning geometry, 10 December
 
