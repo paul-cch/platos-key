@@ -68,3 +68,22 @@ Paul approved three follow-ups after the verdicts above. They are exploratory an
    - The corpus gap: it ranks the review anchors higher at 24 of 25 pairs.
 
    At every layer pair, fact keys keep at most 35% of the native margin and review keys keep 53–111%.
+
+## What it means for the idea, 10 December
+
+The key works for the kind of text it was fitted on. It does not align Granite's representations in general. A map fitted on facts carries facts well and valence weakly. A map fitted on unlabelled reviews carries valence in full. Most of what transfers comes from the part of the space the anchors pin down.
+
+1. The factual claim holds on this pair. Mapped Qwen states changed Granite's answer on 41% of clean swaps, or 89% of what Granite's own states achieve. The controls scored 5–7%.
+2. The factual key carries little valence, and the little it carries is real. On generated sentiment it cannot be separated from its controls. On the next-word margin it keeps 26% of the native effect, while random and shuffled directions confined to the same slice keep about 0%. The two models share some valence geometry that the fact anchors touch. It falls well short of a general coordinate system.
+3. The anchor corpus matters more than the method. The same Procrustes fit on 506 Yelp reviews keeps 127% on generated sentiment and 94–97% on the margin. The review labels only balanced the sample and never entered the fit, so plain in-domain text is enough. Across 25 layer pairs, fact keys keep at most 35% of the margin and review keys keep 53–111%.
+4. Only the pinned part of the map does anything. With 506 anchors in 1,536 donor dimensions, at most 505 directions are fixed and the rest are arbitrary. Six draws of the arbitrary part average about zero. The draw that triggered the preregistered H3 falsifier was the largest of the six. The subspace-pinning account fits the data better than the recorded verdict suggests, though the verdict stands because the rule was written for that draw.
+5. Shared geometry predicts transfer only after a correction for chance. Raw Procrustes similarity is high even for shuffled pairs and misranks the corpora. With the shuffled baseline subtracted, it tracks factual transfer across layers (ρ = 0.78) and review-key valence transfer (ρ = 0.51), and it ranks reviews above facts at 24 of 25 layer pairs. It can serve as a cheap check on anchors before any steering run.
+
+In practice, carrying a behaviour across this pair needs a key fitted on text from that behaviour's domain. The strong reading, that one rotation fitted on facts aligns everything, is not supported here.
+
+Limits:
+
+1. One ordered pair of small base models, one concept and one steering layer pair.
+2. Granite's baseline continuations were about 90% positive, which leaves little room for the positive dose.
+3. Every map had fewer anchors than donor dimensions, so the factual key never pinned the whole space. Whether a factual key generalises once it has more than 1,536 anchors is the open question most likely to change this reading. Stage 1 has only 1,309 jointly recalled facts, so testing it needs new data.
+4. Points 2, 4 and 5 rest partly on exploratory analyses chosen after the verdicts. The 60-row blinded audit is still unrated.
