@@ -84,6 +84,6 @@ In practice, carrying a behaviour across this pair needs a key fitted on text fr
 Limits:
 
 1. One ordered pair of small base models, one concept and one steering layer pair.
-2. Granite's baseline continuations were about 90% positive, which leaves little room for the positive dose.
+2. Granite's unsteered continuations on the 240-stem test panel average 43.9% positive, so the panel has room in both directions. (The 90% figure in the native pilot came from 24 review stems.) Norm-matched arbitrary directions still move the generation readout by up to about 40%, which limits what it can separate.
 3. Every map had fewer anchors than donor dimensions, so the factual key never pinned the whole space. Whether a factual key generalises once it has more than 1,536 anchors is the open question most likely to change this reading. Stage 1 has only 1,309 jointly recalled facts, so testing it needs new data.
 4. Points 2, 4 and 5 rest partly on exploratory analyses chosen after the verdicts. The 60-row blinded audit is still unrated.
