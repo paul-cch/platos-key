@@ -1,6 +1,6 @@
 # Addendum: does a factual key with more anchors than dimensions carry valence?
 
-Status: **draft for Paul's approval, 10 December 2026.** No new data have been extracted and no new vector has been evaluated. Once approved, this addendum is frozen with its manifest before any valence evaluation, as the [original preregistration](preregistration.md) was. The geometry marked *pre-data* below was computed on 10 December from existing Stage 1 and confirmatory caches, before approval.
+Status: **shelved, 10 December 2026. Not run, not frozen.** Paul chose to record the pre-data geometry as an exploratory note instead; see [Pinning geometry](../results/interpretation.md#pinning-geometry-10-december). If the question is reopened, this draft would need approval and a frozen manifest before any valence evaluation, as the [original preregistration](preregistration.md) did. The geometry marked *pre-data* below was computed on 10 December from existing Stage 1 and confirmatory caches, before approval.
 
 ## Why this addendum
 

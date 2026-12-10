@@ -1,6 +1,6 @@
 # Data plan: a factual key with more anchors than dimensions
 
-Status: **draft for Paul's approval, 10 December 2026. Nothing below has run.**
+Status: **shelved, 10 December 2026. Not run.** Paul chose to record the pre-data geometry instead of running the test; see [Pinning geometry](../results/interpretation.md#pinning-geometry-10-december). The plan is kept in case the question is reopened.
 
 This plan builds the anchor sets for the [anchor-count addendum](preregistration-addendum-anchor-count.md). The aim is a clean factual fit pool of 1,710 to 2,304 distinct anchors at the native valence layers: Qwen block 22 and Granite block 27. At 1,710, a 90% subset still has more than 1,537 rows, enough for a centred key of full rank 1,536. The exact full-rank cutoff is 1,708, so the floor leaves a two-row margin. The cap of 2,304 is 1.5 times the dimension. It keeps the review samples, the extraction and the margin stage at a known size.
 

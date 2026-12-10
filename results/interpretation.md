@@ -87,3 +87,29 @@ Limits:
 2. Granite's unsteered continuations on the 240-stem test panel average 43.9% positive, so the panel has room in both directions. (The 90% figure in the native pilot came from 24 review stems.) Norm-matched arbitrary directions still move the generation readout by up to about 40%, which limits what it can separate.
 3. Every map had fewer anchors than donor dimensions, so the factual key never pinned the whole space. Whether a factual key generalises once it has more than 1,536 anchors is the open question most likely to change this reading. Stage 1 has only 1,309 jointly recalled facts, so testing it needs new data.
 4. Points 2, 4 and 5 rest partly on exploratory analyses chosen after the verdicts. The 60-row blinded audit is still unrated.
+
+## Pinning geometry, 10 December
+
+This note is exploratory. It is a geometry check on existing caches, and no model was run. It asks whether adding more fact anchors would help the factual key carry valence. Paul chose to record it in place of running the [anchor-count addendum](../docs/preregistration-addendum-anchor-count.md), which is shelved with its [data plan](../docs/anchor-count-data-plan.md).
+
+For each key, the singular values of the centred cross-covariance of the anchor states (Qwen block 22, Granite block 27) are taken relative to the largest. A direction counts as strong above 10⁻² and as moderate or stronger above 10⁻³. *E*₂ and *E*₃ are the share of the donor valence direction's energy that lies in each set. The fact subsets draw from the 913 distinct clean Stage 1 facts, using 20 random draws per size; each cell shows the median with the range in brackets.
+
+| Key | Strong | *E*₂ | Moderate or stronger | *E*₃ | Margin retention |
+|---|---|---|---|---|---|
+| Fact, 256 | 156 (147–163) | 0.15 (0.13–0.18) | 255 (253–255) | 0.24 (0.22–0.26) | — |
+| Fact, 506 | 162 (154–169) | 0.16 (0.15–0.17) | 426 (420–435) | 0.38 (0.35–0.40) | — |
+| Fact, frozen 506 training key | 164 | 0.17 | 427 | 0.39 | 26.5% |
+| Fact, 690 | 158 (154–162) | 0.16 (0.14–0.17) | 482 (476–488) | 0.42 (0.41–0.45) | — |
+| Fact, all 913 | 151 | 0.15 | 515 | 0.45 | — |
+| Neutral prose, 506, three seeds | 349–362 | 0.36–0.38 | 498–504 | 0.46–0.48 | 31–52% |
+| Reviews, 506, three seeds | 115–123 | 0.82–0.83 | 420–434 | 0.91–0.92 | 89–103% |
+
+1. More facts do not pin the valence direction any better. The number of strong directions stays near 155 from 256 to 913 facts. *E*₂ stays near 0.15. Only weakly determined directions grow: *E*₃ rises from 0.24 to 0.45.
+2. The corpus decides where the valence direction lands. Review keys put 82% of its energy into about 120 strong directions. Fact keys put about 15% into a similar number. The ordering of *E*₂ across fact, neutral and review keys matches their ordering on margin retention.
+3. This supports the content reading over the coverage reading. The factual key fails to carry valence because fact anchors barely vary along it, not because too few dimensions are pinned. Extrapolating the *E*₃ trend gives about 0.5–0.6 at 2,000 facts, still well short of the reviews' 0.91.
+4. Limits:
+   - The test spans 256 to 913 facts, which stays below the 1,536 dimensions, so the extrapolation is untested.
+   - There are only three corpora, so the ordering in point 2 is descriptive.
+   - Behaviour was not measured at any new anchor count.
+
+The numbers are in [pinning-geometry.json](pinning-geometry.json). Regenerate them with `scripts/cpu.sh -m platos_key.pinning_geometry`.
