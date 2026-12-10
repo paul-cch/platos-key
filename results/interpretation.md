@@ -52,7 +52,7 @@ Caveats, kept apart from the verdicts:
 2. The next-token margin readout separates the corpora more sharply. It shows in-domain at 94–97%, both factual maps at about 26%, the random direction at 19.9% and the shuffled factual map at −5.5%. The pass for `fact_supp` rests on the generation readout alone.
 3. No supported-subspace control exists for `fact_supp`, which is compared only with full shuffled and random controls. Exploratory in-slice controls were added on 9 December; see below.
 4. Retention above 100% for the in-domain maps (127%, and 149% for the position-cut variant) means native steering is not a ceiling on this panel.
-5. Paul read the 60-row blinded continuation audit in [valence-blinded-audit.md](valence-blinded-audit.md) on 10 December and found all 60 rows fine. No row was flagged as incoherent.
+5. Paul read the 60-row blinded continuation audit in [valence-blinded-audit.md](valence-blinded-audit.md) on 10 December and found all 60 rows fine. No row was flagged as incoherent. The same read found DistilBERT scores that do not match the text in about a dozen rows: some plainly positive continuations score below 0.3, two near-identical "good, but not great" sentences score 0.016 and 0.992, and neutral descriptions land near 0 or near 1. This adds to the reasons in caveats 1 and 2 to weight the margin readout over the generation readout. The rows are listed in the audit file.
 
 The KL and margin diagnostics used a cached last-token tail added after the freeze (`cbfd826`). It matched the frozen full tail to a maximum log-probability difference of 1.7e-5. Generation, scoring and the analysis were unchanged.
 

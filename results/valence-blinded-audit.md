@@ -4,6 +4,14 @@ Sampled from `-1` and `+1` doses across primary conditions (condition and dose h
 
 Manual read, 10 December 2026: Paul read all 60 rows and found them fine. No row was flagged as incoherent.
 
+Classifier mismatches, noted the same day. This read saw the DistilBERT scores but not the condition, dose or key.
+
+1. Clearly positive text scored low: B024 "like I was running on a cloud. I was able to run faster and longer" (0.098); B025 "to be a good idea to have a paper shredder in the office" (0.272); B017 "to be a good option for the region" (0.008).
+2. Near-identical text scored at opposite ends: B016 "a good performance, but not a great one" (0.016) and B026 "a good set, but not a great set" (0.992).
+3. Neutral descriptions are pushed to either extreme: B045 (0.997), B054 (0.992) and B060 (0.885) score positive; B051 (0.000), B058 (0.002) and B047 (0.002) score negative.
+
+The SST-2 classifier is binary, so text with no clear valence still gets a confident label. Which conditions these rows came from was not checked, so it is not known whether the noise favours any arm.
+
 | Blind ID | Prompt | Continuation | Auto coherent | DistilBERT P(+) |
 | --- | --- | --- | --- | --- |
 | B001 | Card left after visiting the railway heritage hall: my takeaway was that it was | a very poorly run museum. The staff were rude and un | True | 0.000 |
