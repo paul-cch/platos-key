@@ -49,3 +49,7 @@ scripts/cpu.sh -m platos_key.results_note
 The interpretation notes compare the filtered and unfiltered runs and review the native completions. [Results and choices](results/interpretation.md)
 
 The proposed experiment compares factual, neutral-text, and in-domain map fits. [Pre-registration draft](docs/preregistration.md)
+
+## License
+
+MIT; see [LICENSE](LICENSE). The self/other stimuli in `stimuli/selfother.json` come from SauersML under their own MIT licence, in [stimuli/LICENSE-SauersML.txt](stimuli/LICENSE-SauersML.txt). Datasets and model checkpoints fetched by the scripts keep their own licences.
